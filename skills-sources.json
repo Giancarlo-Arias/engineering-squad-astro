@@ -1,0 +1,88 @@
+{
+  "sources": [
+    {
+      "name": "GSAP",
+      "repo": "greensock/gsap-skills",
+      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT",
+      "scope": "8 full skills"
+    },
+    {
+      "name": "Modern Web Guidance",
+      "repo": "GoogleChrome/modern-web-guidance",
+      "revision": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "license": "Apache-2.0",
+      "scope": "CLI-based skill; guides retrieved at use time"
+    },
+    {
+      "name": "Impeccable",
+      "repo": "pbakaus/impeccable",
+      "revision": "f683f413c81e5a1adc58593897837bf3ad7af2b7",
+      "license": "Apache-2.0",
+      "scope": "Full pinned text-only version"
+    },
+    {
+      "name": "Taste",
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "3c7017d636c3a4aad378433ea6d0cfa6c921da4a",
+      "license": "MIT",
+      "scope": "Pinned single-file version"
+    },
+    {
+      "name": "Emil",
+      "repo": "emilkowalski/skills",
+      "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "license": "MIT",
+      "scope": "Selected web animation/design skills and references"
+    },
+    {
+      "name": "UI/UX Pro Max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "revision": "5b829a25718a9156c809403bc09d259ca87e89b7",
+      "license": "MIT",
+      "scope": "Runtime search, data and references; not upstream maintenance tests"
+    },
+    {
+      "name": "Frontend Design and Webapp Testing",
+      "repo": "anthropics/skills",
+      "revision": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "license": "Apache-2.0",
+      "scope": "Bundled with per-skill license"
+    },
+    {
+      "name": "React Best Practices",
+      "repo": "vercel-labs/agent-skills",
+      "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": "MIT",
+      "scope": "Adapted guide plus AGENTS.md"
+    },
+    {
+      "name": "Reanimate",
+      "repo": "NiazMorshed2007/reanimate",
+      "revision": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+      "license": "MIT",
+      "scope": "Full skill, approved setup required"
+    },
+    {
+      "name": "shadcn",
+      "repo": "shadcn-ui/ui",
+      "revision": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "license": "MIT",
+      "scope": "Bundled; automatic CLI execution removed"
+    },
+    {
+      "name": "Motion AI kit",
+      "repo": "motiondivision/ai-kit",
+      "revision": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
+      "license": "unverified",
+      "scope": "Not vendored; use official documentation"
+    },
+    {
+      "name": "Remotion",
+      "repo": "remotion-dev/skills",
+      "revision": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "license": "unverified",
+      "scope": "Not vendored; use official documentation"
+    }
+  ]
+}

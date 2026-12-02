@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "baseBranch": "main",
+  "components": [
+    {
+      "name": "web",
+      "path": ".",
+      "stack": "astro",
+      "agent": "engineering-squad-astro:astro-engineer",
+      "checks": [
+        {
+          "name": "test",
+          "run": "node --test"
+        }
+      ]
+    }
+  ]
+}

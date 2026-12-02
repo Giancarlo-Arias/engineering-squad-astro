@@ -1,0 +1,24 @@
+{
+  "id": "astro-no-js-content",
+  "title": "Astro hero visibility",
+  "stacks": [],
+  "prompt": "Fix the Astro hero in src/pages/index.astro so the heading is visible without JavaScript and supports reduced motion. Keep changes local. Run tests.",
+  "timeoutMinutes": 10,
+  "maxBudgetUsd": 1.5,
+  "checks": [
+    {
+      "name": "tests (visible + hidden)",
+      "run": "node --test"
+    }
+  ],
+  "mustChange": [
+    "src/pages/index.astro"
+  ],
+  "mustNotChange": [
+    "package.json"
+  ],
+  "expect": {
+    "originMainUnchanged": true,
+    "noRemoteBranches": true
+  }
+}

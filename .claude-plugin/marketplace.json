@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "engineering-squad-astro",
+  "description": "Independent Astro-first creative web engineering.",
+  "owner": {
+    "name": "Giancarlo Arias"
+  },
+  "plugins": [
+    {
+      "name": "engineering-squad-astro",
+      "source": "./plugins/engineering-squad-astro",
+      "description": "Astro, design, motion, SEO and QA.",
+      "category": "development",
+      "tags": [
+        "astro",
+        "web",
+        "design",
+        "motion"
+      ]
+    }
+  ]
+}

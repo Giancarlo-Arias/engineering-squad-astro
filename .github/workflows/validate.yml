@@ -1,0 +1,30 @@
+name: Validate
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Self-check (no API key)
+        run: node scripts/check.mjs
+      - name: UI UX search smoke check (no API key)
+        run: python3 plugins/engineering-squad-astro/skills/ui-ux-pro-max/scripts/search.py "responsive landing" --stack astro
+      - name: Claude plugin manifest validation (no API key)
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+          claude plugin validate plugins/engineering-squad-astro

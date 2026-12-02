@@ -1,0 +1,2 @@
+# Configuration
+.claude/engineering-squad-astro.json is the shared verification source. Each component has path, setup and checks. format and lint entries use glob/run arrays. Optional subagentBuild enables local Astro check/build on SubagentStop for changed Astro components. dependencies.denied and dependencies.review define project-specific package policies. Defaults preserve existing projects; no automatic installs. CI uses copied verify.mjs. Mixed workspaces require explicit component definitions.

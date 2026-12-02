@@ -1,0 +1,39 @@
+name: Live model evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Type EVALUATE to authorize a billable run"
+        required: true
+permissions:
+  contents: read
+jobs:
+  evals:
+    if: github.event.inputs.confirmation == 'EVALUATE'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check credentials
+        id: credentials
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No API key; live evaluation not run."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Evaluate selected fixture
+        if: steps.credentials.outputs.available == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          node evals/run.mjs --case astro-no-js-content --runs 1

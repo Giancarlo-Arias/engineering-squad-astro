@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "baseBranch": "main",
+  "components": [
+    {
+      "name": "web",
+      "path": ".",
+      "stack": "astro",
+      "agent": "engineering-squad-astro:astro-engineer",
+      "packageManager": "npm",
+      "setup": "npm ci",
+      "checks": [
+        {
+          "name": "check",
+          "run": "npm run check"
+        },
+        {
+          "name": "build",
+          "run": "npm run build"
+        }
+      ],
+      "format": [],
+      "lint": [],
+      "start": {
+        "run": "npm run dev",
+        "port": 4321,
+        "health": "http://localhost:4321/"
+      }
+    }
+  ],
+  "forbidden": [],
+  "protectedPaths": [],
+  "stopCheck": true,
+  "builtinPatterns": true
+}
