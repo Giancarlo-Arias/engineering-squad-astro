@@ -12,7 +12,7 @@ for(const path of walk(root)){
 const m=JSON.parse(readFileSync(join(root,".claude-plugin/marketplace.json"),"utf8"));
 for(const e of m.plugins){const path=join(root,e.source,".claude-plugin/plugin.json");if(!existsSync(path)||JSON.parse(readFileSync(path,"utf8")).name!==e.name)errors.push(e.name+": manifest mismatch");}
 const p=join(root,"plugins/engineering-squad-astro/hooks/tests/hooks.test.mjs");
-for(const path of [p,join(root,"scripts/astro.test.mjs"),join(root,"scripts/execution.test.mjs"),join(root,"evals/tests/evals.test.mjs"),join(root,"curator/tests/curator.test.mjs")]){
+for(const path of [p,join(root,"scripts/astro.test.mjs"),join(root,"scripts/execution.test.mjs"),join(root,"scripts/feature-flow.test.mjs"),join(root,"evals/tests/evals.test.mjs"),join(root,"curator/tests/curator.test.mjs")]){
  if(!existsSync(path)){errors.push("Missing test "+path);continue;}
  const r=spawnSync(process.execPath,["--test",path],{cwd:root,stdio:"inherit",timeout:180000});if(r.status!==0)errors.push("Failed: "+path);
 }
