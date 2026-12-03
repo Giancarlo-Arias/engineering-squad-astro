@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Unify Native and Hybrid implementation, verification, independent review and QA in one feature-owned lifecycle; avoid duplicate checks during parallel implementation.
+- Add a scratchpad feature ledger with real integrated checks, ordered gates and feature-wide repair budget; preserve candidate isolation and safety hooks.
+- Limit repeated specialist audits and verbose handoffs; retain standalone audit and verification commands.
 ## 0.1.0
 - Independent Astro marketplace and specialized agents based on Engineering Squad Core.
 - Core hooks plus ZIP-inspired subagent build, dependency policy and session-end hooks.

@@ -248,3 +248,6 @@ MIT para el código propio del proyecto — ver [LICENSE](LICENSE).
 Las skills de terceros conservan sus respectivas condiciones. Consulta [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 **Mantenedor:** [Giancarlo Arias](https://github.com/Giancarlo-Arias).
+
+### Ciclo de ejecución de una feature
+Native e Hybrid comparten un ciclo dirigido por el orquestador: implementaciones terminadas → integración acotada → checks configurados → revisión independiente → QA de navegador cuando corresponda. En trabajos multiagente/Hybrid se usa el registro local `harness/feature-flow.mjs` en el scratchpad, con el límite existente `execution.maxRepairRounds` para toda la feature. Los implementadores pueden ejecutar pruebas focalizadas sin repetir la suite compartida. Los revisores reutilizan evidencia real. Las reparaciones vuelven al responsable e invalidan evidencia afectada. El registro controla el orden y el presupuesto cuando se utiliza; los agentes siguen siendo responsables de evidencia real y cambios concurrentes. Los guardrails y auditorías independientes se conservan.

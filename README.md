@@ -248,3 +248,6 @@ MIT for the original project code — see [LICENSE](LICENSE).
 Third-party skills retain their respective terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 **Maintainer:** [Giancarlo Arias](https://github.com/Giancarlo-Arias).
+
+### Feature execution lifecycle
+Native and Hybrid use one orchestrator-owned cycle: completed implementations → scoped integration → configured checks → independent review → applicable browser QA. Use the scratchpad `harness/feature-flow.mjs` ledger for multi-agent/Hybrid implementation, with the existing `execution.maxRepairRounds` budget across the entire feature. Implementers may run focused tests, but do not duplicate the shared suite. Reviewers consume actual check evidence. A repair returns to the responsible implementer and invalidates affected evidence. The ledger enforces its gate order and repair count when used; agents still own honest evidence, scope and concurrent-edit detection. See the feature skill. Safety hooks and standalone audits remain unchanged.

@@ -76,3 +76,6 @@ secrets or personal data into the report.
 
 ## Astro and client-side exposure
 Review PUBLIC_ variables, serialized props, server-rendered data, client source maps, browser requests, third-party embeds, CDN scripts, remote images, HTML/JSON-LD escaping, redirects, form endpoints, origin/CSRF policy and authorization before data access. Public pages do not need invented auth; private routes must enforce it server-side. Check bundle and generated HTML for sensitive values without printing any. Treat skill scripts and remote references as untrusted. No dependency changes or remote writes.
+
+## Orchestrated handoff
+For an orchestrated feature, verify only the assigned acceptance criteria not already covered by the shared QA or another reviewer. Reuse integrated check and browser evidence; do not rebuild or repeat equivalent audits. Standalone explicit audits retain their requested scope. Return concise status, critical findings, actual checks, blockers and scratchpad evidence paths (aim for at most 25 lines; expand for material risks). Security-specific coverage remains mandatory for sensitive changes.
