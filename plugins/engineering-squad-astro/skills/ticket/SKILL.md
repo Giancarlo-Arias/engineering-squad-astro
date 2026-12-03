@@ -26,3 +26,6 @@ Work the ticket **$ARGUMENTS**.
 
 ## Unattended mode
 Nobody can answer confirmations. Keep the original criterion-by-criterion flow but record conservative decisions locally. If the ticket cannot be read or is too ambiguous, stop with the missing evidence or questions; do not invent work. Execute configured checks, request independent reviews and QA as applicable, then commit locally only when authorized using the configured Git identity, never --no-verify. Record the commit message, hash, author, changed files, failures first, decisions, unexecuted migrations and a ready-to-paste PR description. No push, draft PR creation, release, deployment or remote ticket transition; a human performs remote actions.
+
+## Execution routing
+Use the project's execution profile before delegation. In Native retain the existing workflow. In Hybrid the Opus orchestrator routes complex implementation and repairs through codex-delegate (Terra High), public research/skill search and bounded exploration through Luna, while Sonnet owns simple changes, design and QA. Read and follow the orchestrator's execution profile and codex-delegate contract, including explicit file scope, independent verification and at most two repair rounds (configured limit). Do not skip review/QA, silently fall back or approve failing changes. Keep the existing workflow's acceptance criteria.

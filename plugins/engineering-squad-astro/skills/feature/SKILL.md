@@ -20,3 +20,6 @@ Build the feature: **$ARGUMENTS**
 6. `/engineering-squad-astro:verify` for the touched components → `reviewer` → fix 🔴/🟡 → re-verify.
 7. `qa` for UI and motion; design-reviewer, motion-reviewer, accessibility-auditor, performance-auditor and seo-specialist as appropriate. `docs-writer` when contracts or usage change.
 8. Report: files per component, contract, checks with real results, review verdict, pending.
+
+## Execution routing
+Use the project's execution profile before delegation. In Native retain the existing workflow. In Hybrid the Opus orchestrator routes complex implementation and repairs through codex-delegate (Terra High), public research/skill search and bounded exploration through Luna, while Sonnet owns simple changes, design and QA. Read and follow the orchestrator's execution profile and codex-delegate contract, including explicit file scope, independent verification and at most two repair rounds (configured limit). Do not skip review/QA, silently fall back or approve failing changes. Keep the existing workflow's acceptance criteria.

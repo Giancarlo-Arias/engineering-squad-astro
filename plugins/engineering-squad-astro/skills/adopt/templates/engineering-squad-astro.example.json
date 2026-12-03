@@ -39,5 +39,8 @@
     "denied": [],
     "review": []
   },
-  "metrics": true
+  "metrics": true,
+  "execution": {
+    "mode": "native"
+  }
 }

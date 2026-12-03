@@ -12,13 +12,13 @@ for(const path of walk(root)){
 const m=JSON.parse(readFileSync(join(root,".claude-plugin/marketplace.json"),"utf8"));
 for(const e of m.plugins){const path=join(root,e.source,".claude-plugin/plugin.json");if(!existsSync(path)||JSON.parse(readFileSync(path,"utf8")).name!==e.name)errors.push(e.name+": manifest mismatch");}
 const p=join(root,"plugins/engineering-squad-astro/hooks/tests/hooks.test.mjs");
-for(const path of [p,join(root,"scripts/astro.test.mjs"),join(root,"evals/tests/evals.test.mjs"),join(root,"curator/tests/curator.test.mjs")]){
+for(const path of [p,join(root,"scripts/astro.test.mjs"),join(root,"scripts/execution.test.mjs"),join(root,"evals/tests/evals.test.mjs"),join(root,"curator/tests/curator.test.mjs")]){
  if(!existsSync(path)){errors.push("Missing test "+path);continue;}
  const r=spawnSync(process.execPath,["--test",path],{cwd:root,stdio:"inherit",timeout:180000});if(r.status!==0)errors.push("Failed: "+path);
 }
 // First-party contract and workflow validation (vendor metadata is validated by Claude).
 const plugin=join(root,"plugins/engineering-squad-astro");
-const firstParty=["standard-core","standard-architecture","standard-api","standard-data","standard-testing","standard-security","standard-github","adopt","feature","verify","doctor","review-pr","analyze-system","migration","stack-astro","react-islands","creative-motion"];
+const firstParty=["standard-core","standard-architecture","standard-api","standard-data","standard-testing","standard-security","standard-github","adopt","feature","verify","doctor","review-pr","analyze-system","migration","stack-astro","react-islands","creative-motion","execution-mode","codex-delegate"];
 const requiredAgents=["orchestrator","developer","reviewer","code-reviewer","security","qa","docs-writer","legacy-analyst","astro-engineer","react-engineer","motion-engineer","motion-reviewer","design-engineer","design-reviewer","creative-developer","seo-specialist","accessibility-auditor","performance-auditor","documentation-researcher","skill-curator"];
 for(const [folder,names,suffix] of [["skills",firstParty,"/SKILL.md"],["agents",requiredAgents,".md"]]){
  for(const name of names){

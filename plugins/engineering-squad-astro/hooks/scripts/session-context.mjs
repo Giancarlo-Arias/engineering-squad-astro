@@ -66,6 +66,8 @@ for (const folder of new Set(["", ...(config.components ?? []).map((c) => c.path
   if (env || example) lines.push(`- ${folder || "."}/.env ${env ? "exists" : "does not exist"}; .env.example ${example ? "exists" : "does not exist"}.`);
 }
 
+const mode = config.execution?.mode ?? "native";
+lines.push(`- Execution profile: ${["native","hybrid"].includes(mode)?mode:"invalid; run doctor"}. ${mode==="hybrid"?"Opus orchestrates; load codex-delegate before routing complex coding or research; Sonnet remains QA/design.": "Use Claude agents; no Codex calls by default."}`);
 const language = responseLanguage(config);
 lines.push(
   "",

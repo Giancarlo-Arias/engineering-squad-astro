@@ -12,3 +12,8 @@
 - Detect common npm/pnpm/Yarn/Bun shared workspace roots and verify per Astro app, without rewriting lockfiles during adoption.
 - Add actual npm and pnpm workspace builds and a Node adapter server-island smoke test to CI.
 - Make the explicitly authorized manual live evaluation execute rather than merely print its cost ceiling; absent credentials are an explicit failure.
+
+### Optional hybrid execution
+- Add per-project Native/Hybrid selection and configurable Terra/Luna routing under Opus orchestration.
+- Isolate explicitly scoped Codex candidates and require Claude review/integration and real project checks.
+- Add non-billable execution routing, isolation and failure tests; live account access remains an explicit diagnostic.

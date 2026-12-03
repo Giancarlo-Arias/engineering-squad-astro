@@ -3,6 +3,7 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync, copyFileSync, readd
 import { resolve, dirname, join, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkConfig } from "./verify.mjs";
+import { execution } from "./execution.mjs";
 
 const lockNames = [["pnpm","pnpm-lock.yaml"],["npm","package-lock.json"],["yarn","yarn.lock"],["bun","bun.lock"],["bun","bun.lockb"]];
 const ignored = new Set(["node_modules",".git",".astro",".claude","dist","build","coverage",".cache",".output",".netlify",".vercel"]);
@@ -126,7 +127,7 @@ export function detect(root) {
     const format=deps.prettier&&existsSync(join(dir,"node_modules","prettier","bin","prettier.cjs"))?[{glob:"**/*.{astro,ts,tsx,js,jsx,css,json,md}",run:["node","node_modules/prettier/bin/prettier.cjs","--write","{file}"]}]:[];
     return {name,path,stack:"astro",agent:"engineering-squad-astro:astro-engineer",packageManager:manager,packageManagerVersion:managerVersion,lockfile:portable(relative(root,join(owner.dir,locks[0][1]))),...runtime(dir,pkg,owner.dir),setupPath,setup,checks:checks.map(name=>({name,run:run(name)})),format,lint:[],start:dev};
   });
-  return {version:1,baseBranch:"main",components,forbidden:[],protectedPaths:[],stopCheck:true,builtinPatterns:true,subagentBuild:false,dependencies:{denied:[],review:[]}};
+  return {version:1,execution:{mode:"native"},baseBranch:"main",components,forbidden:[],protectedPaths:[],stopCheck:true,builtinPatterns:true,subagentBuild:false,dependencies:{denied:[],review:[]}};
 }
 function plainVersion(value) {
   if(!/^[0-9]+(?:\.[0-9]+){0,2}(?:-[A-Za-z0-9.-]+)?$/.test(value))throw Error("Provide an exact or major package manager version");
@@ -155,9 +156,11 @@ export function ci(config) {
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try {
-    const root=process.cwd(),args=process.argv.slice(2);let manual,write=false;
-    for(let i=0;i<args.length;i++){if(args[i]==="--write")write=true;else if(args[i]==="--config"&&args[i+1])manual=args[++i];else throw Error("Unknown or incomplete argument: "+args[i]);}
+    const root=process.cwd(),args=process.argv.slice(2);let manual,write=false,mode;
+    for(let i=0;i<args.length;i++){if(args[i]==="--write")write=true;else if(args[i]==="--config"&&args[i+1])manual=args[++i];else if(args[i]==="--mode"&&args[i+1])mode=args[++i];else throw Error("Unknown or incomplete argument: "+args[i]);}
     const config=manual?readJson(resolve(root,manual)):detect(root);
+    if(mode)config.execution={...config.execution,mode};
+    execution(config);
     checkConfig(config,root);
     const workflow=ci(config);
     const targets=[join(root,".claude/engineering-squad-astro.json"),join(root,".github/workflows/ci.yml"),join(root,".claude/engineering-squad-astro-harness/verify.mjs")];

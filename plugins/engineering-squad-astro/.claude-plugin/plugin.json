@@ -26,6 +26,16 @@
         "Português"
       ],
       "default": "English"
+    },
+    "execution_mode": {
+      "type": "string",
+      "title": "Preferred execution mode",
+      "description": "Default preference for project adoption. Native uses only Claude; Hybrid also uses Codex for coding and research. Project selection and consent are required.",
+      "options": [
+        "native",
+        "hybrid"
+      ],
+      "default": "native"
     }
   }
 }

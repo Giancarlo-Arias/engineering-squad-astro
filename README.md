@@ -51,7 +51,7 @@ Built on the architecture of [Engineering Squad](https://github.com/Giancarlo-Ar
 |---|---|
 | Plugin | `engineering-squad-astro`, version 0.1.0 |
 | Agents | 20 specialized agent definitions |
-| Skills | 70 skill definitions, including commands, standards, and selected upstream integrations |
+| Skills | 72 skill definitions, including commands, standards, and selected upstream integrations |
 | Hooks | 7 scripts with hook-specific responsibilities, plus shared utilities |
 | Harness | Project adoption, verification and static skill inspection |
 | Metrics | Local reports and anonymous export |
@@ -145,6 +145,10 @@ The original Core hook architecture is complemented by Astro build verification,
 ## Islands and hydration
 
 Astro and React without a `client:*` directive render static HTML without hydrating the component. Use `client:load` for immediate interaction, `client:idle` for noncritical interaction, `client:visible` below the fold, `client:media` for a breakpoint, and `client:only` only with justification and fallback. `server:defer` is a server island and needs a compatible runtime. The orchestrator requires an explicit hydration decision and QA of HTML without JS, real interaction and navigation.
+
+## Execution modes
+
+The same Core supports **Claude Native** (default) and **Claude + Codex Hybrid**. Opus always orchestrates; in Hybrid Terra High implements complex changes and repairs, Luna Low/Medium researches and explores, and Sonnet retains design, simple changes and QA. Choose during installation/adoption, or use `/engineering-squad-astro:execution-mode hybrid`, `native` or `status`. Hybrid requires an authenticated Codex CLI; project model IDs are configurable and live access depends on your account. No silent mode changes or automatic publication. See [Execution profiles](docs/EXECUTION.md).
 
 ## Install
 

@@ -75,3 +75,6 @@ Treat config as executable project policy, review setup/check commands before ru
 
 ## Shared workspace example
 An npm or pnpm root declaring apps/* with apps/web and apps/docs has two CI jobs. Both components share setupPath: "." and the root lockfile, while path is apps/web or apps/docs. Local verification installs once per unique setup command/root. CI installs separately per job. Independently locked sites that are not members retain their own setupPath. Preserve the real workspace declarations; do not create nested lockfiles to bypass detection.
+
+## Execution profile
+Optional execution object, default mode native. Set mode hybrid only with user consent. Fields: implementationModel (gpt-6.1-terra), researchModel (gpt-6-luna), implementationEffort (high), researchEffort (low), auditEffort (medium), maxRepairRounds (0–2, default 2). Existing configs remain native; this does not change CI or rendering. See [execution profiles](EXECUTION.md). The adoption CLI accepts --mode native|hybrid in an approved plan; mode selection is also available through the execution-mode skill.

@@ -33,3 +33,5 @@ and propose fixes.
 Report a checklist: item · status (✅ / ⚠️ / ❌) · fix.
 
 8. Astro checks: confirm actual package-manager version, lockfile, Astro config and adapter, supported scripts, working directories and production preview/browser capability. Flag missing required checks, ambiguous workspaces and mismatches between copied and plugin verifier. Optional Claude review requires credentials only if enabled. No API key is needed for ordinary local/CI checks.
+
+9. Execution: run `node "${CLAUDE_PLUGIN_ROOT}/harness/execution.mjs" doctor`. Native does not require Codex. Hybrid checks the CLI and login without model requests; actual Terra/Luna access remains unverified until an authorized invocation. Report the mode, IDs and readiness; never install/login or switch mode automatically.

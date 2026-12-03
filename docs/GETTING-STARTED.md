@@ -50,3 +50,5 @@ Some bundled design skills have Python/CLI or asset setup dependencies. Read the
 - Live eval: use dry-run first; real calls require credentials and a budget.
 
 See CONFIG.md for fields, HOOKS.md for boundaries, and PACK-SPEC.md for maintenance.
+
+Choose Native or Hybrid at adoption; existing projects can use `/engineering-squad-astro:execution-mode hybrid` or `native`. Hybrid requires installed, authenticated Codex CLI and user consent to scoped source sharing. Run doctor; native mode has no Codex dependency. See [Execution profiles](EXECUTION.md).
