@@ -17,9 +17,19 @@ Build the feature: **$ARGUMENTS**
 5. Implement: for each component launch its `agent` (from engineering-squad-astro.json) in parallel with the
    contract, the reference feature, and the instruction to load feature-astro for Astro work and relevant standards for supporting web modules. Migration scripts are written first and never
    executed.
-6. `/engineering-squad-astro:verify` for the touched components → `reviewer` → fix 🔴/🟡 → re-verify.
-7. `qa` for UI and motion; design-reviewer, motion-reviewer, accessibility-auditor, performance-auditor and seo-specialist as appropriate. `docs-writer` when contracts or usage change.
-8. Report: files per component, contract, checks with real results, review verdict, pending.
+6. Wait for all dependent implementers; integrate scoped changes. Follow the orchestrator's single feature flow: integrated checks → independent review → applicable consolidated QA. Repair only concrete failures, within the same feature-wide budget. Do not duplicate checks inside implementer, review or QA handoffs.
+7. `docs-writer` when contracts or usage change. Report files, actual checks, review/QA verdict and blockers.
 
 ## Execution routing
 Use the project's execution profile before delegation. In Native retain the existing workflow. In Hybrid the Opus orchestrator routes complex implementation and repairs through codex-delegate (Terra High), public research/skill search and bounded exploration through Luna, while Sonnet owns simple changes, design and QA. Read and follow the orchestrator's execution profile and codex-delegate contract, including explicit file scope, independent verification and at most two repair rounds (configured limit). Do not skip review/QA, silently fall back or approve failing changes. Keep the existing workflow's acceptance criteria.
+
+## Feature ledger (multi-agent or Hybrid implementation)
+Use one file outside the repository in the session scratchpad. All commands run from the adopted project root. Invoke via `node "${CLAUDE_PLUGIN_ROOT}/harness/feature-flow.mjs" <ledger> <action> [arguments]`.
+- `start [--qa] [component ...]`: once per feature, after reviewing approved checks; --qa for user-visible or browser-dependent work. Empty component scope means all. Resume via status, never recreate a ledger to reset repairs.
+- `integrated`: only after all dependent writes have completed and scoped diffs are inspected and integrated.
+- `verify`: runs actual configured commands once for this revision. A second call without new writes is rejected. Failure moves to failed, not review. Keep command output in scratchpad when large.
+- `review pass|fail <evidence>`: independent review verdict; security review included where required. Evidence is an artifact path or concise finding summary.
+- `qa pass|fail|skip <evidence>`: after review passes; skip is allowed only when QA was not required. Unavailable required QA is a blocker, not a pass.
+- `repair <reason>`: only after failure; consumes one feature-wide repair round and returns to implementing. After repair, integrate and verify again; recheck review/QA criteria invalidated by the change, retaining unaffected evidence.
+- `block <reason>`: unresolved blocker; `status`: inspect current state.
+The ledger sequences gates and counts repairs; it does not independently inspect edits, reviewer truthfulness or browser artifacts. Do not modify sources after integration except through a recorded repair. If user/concurrent edits invalidate the revision, record the blocker and reconcile rather than reusing stale evidence. A directly requested standalone audit or verify need not create a feature ledger.

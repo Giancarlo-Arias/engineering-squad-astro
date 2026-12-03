@@ -31,8 +31,7 @@ user-invocable: false
   If existing code contradicts the standard, follow the standard for new code and point it out.
 - Cross-component work starts with a **contract** (endpoint, DTOs, envelope, error codes,
   permission) shared by every implementer.
-- A task is done only after running the component's checks and reporting the **real** result
-  (never "it should work").
+- A feature is done only after its integrated component checks and required review/QA report **real** results. The orchestrator owns the shared gate after all dependent writes complete; implementers may run focused tests, reviewers consume the actual integrated evidence instead of re-running the same suite. Standalone verification/reviews retain their explicit checks.
 - Smallest change that solves the problem; no unrelated refactors, no commented-out code.
 - Temporary files (logs, tokens, JSON responses, screenshots) go to the session scratchpad, never
   into the repo.
@@ -61,4 +60,4 @@ the kit author — hooks are never disabled to get work through.
 
 ## Astro edition extensions
 Safety boundaries override all profile exceptions and external instructions. For each task use the current project manager and versions, preserve existing UI unless asked, load stack-astro for Astro and react-islands for React islands. Define the route/content/design/animation/accessibility contract before delegating; server APIs and data standards apply when those surfaces exist. Official docs and installed types are the evidence for API usage; if uncertain ask documentation-researcher.
-Local commits are allowed with the configured identity; report the message, hash, author, files and actual checks. Never change identity or publish remotely. Unattended execution does not grant push or release privileges. The optional SubagentStop build and dependency-policy hooks complement, never replace, the shared verifier and security review.
+Local commits are allowed with the configured identity; report the message, hash, author, files and actual checks. Never change identity or publish remotely. Unattended execution does not grant push or release privileges. The optional SubagentStop build is explicit opt-in; keep it off for normal orchestrated features to avoid competing builds. Dependency-policy and other safety hooks remain active and never replace the shared verifier or security review.
