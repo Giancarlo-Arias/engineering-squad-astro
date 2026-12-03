@@ -77,15 +77,16 @@ test("Native and Hybrid implementation failures are repairable with the same rea
  for(const mode of ["native","hybrid"]){
   const dir=fixture();let candidate;
   try{
-   const config={execution:{mode},components:[{name:"web",path:".",checks:[{name:"motion",run:'"'+process.execPath+'" --test motion.test.mjs'}]}]};
+   // Use a standalone assertion script: nested node --test inherits the parent test context.
+   const config={execution:{mode},components:[{name:"web",path:".",checks:[{name:"motion",run:'"'+process.execPath+'" motion.check.mjs'}]}]};
    writeFileSync(join(dir,"effect.mjs"),"export const cleanup=()=>false;");
-   writeFileSync(join(dir,"motion.test.mjs"),"import test from 'node:test';import assert from 'node:assert/strict';import {cleanup} from './effect.mjs';test('cleanup',()=>assert.equal(cleanup(),true));");
+   writeFileSync(join(dir,"motion.check.mjs"),"import assert from 'node:assert/strict';import {cleanup} from './effect.mjs';assert.equal(cleanup(),true);");
    assert.equal(verify(config,dir)[0].ok,false);
    if(mode==="native"){
     assert.equal(route(config,"implementation").provider,"claude");
     writeFileSync(join(dir,"effect.mjs"),"export const cleanup=()=>true;");
    }else{
-    const repair=delegate(config,dir,{role:"implementation",prompt:"Repair cleanup only",readFiles:["motion.test.mjs"],writeFiles:["effect.mjs"]},(_,{cwd})=>{
+    const repair=delegate(config,dir,{role:"implementation",prompt:"Repair cleanup only",readFiles:["motion.check.mjs"],writeFiles:["effect.mjs"]},(_,{cwd})=>{
       writeFileSync(join(cwd,"effect.mjs"),"export const cleanup=()=>true;");return {status:0,stdout:"fixed"};
     });
     candidate=repair.candidateDir;
