@@ -20,8 +20,11 @@ Obtain route/locale, layout hierarchy, content source, typed props, design refer
 - Mark animation targets with agreed data attributes; motion-engineer owns effect logic. Respect Astro navigation lifecycle and existing effect registry. Never globally kill other sections' triggers.
 - Verify canonical, title, description, language, locale mapping, headings, structured data and status where applicable. Avoid changing SEO URLs without a redirect plan.
 ## Delivery
-Run configured check/build/test for the touched component; inspect rendered HTML and report real output. Hand off browser QA and effect/design review through the orchestrator. Report files, contract, actual checks, rendering decisions, remaining risks and any unavailable verification. No remote actions.
+Complete the assigned implementation; run focused tests where useful. The orchestrator runs the shared configured check/build/test after integration; do not compile the shared project during parallel edits. Report actual focused output. Hand off browser QA and effect/design review through the orchestrator. Report files, contract, actual checks, rendering decisions, remaining risks and any unavailable verification. No remote actions.
 
 
 ## Required hydration decision
 Use the hydration contract in stack-astro for every new framework component. Document the chosen directive, expected server HTML/fallback and actual browser interaction. Distinguish client and server islands; use server:defer only if supported by the project runtime.
+
+## Orchestrated handoff
+Return a concise status, scoped files, real checks, critical findings/blockers and scratchpad evidence paths (aim for at most 25 lines). Keep full logs and screenshots in scratchpad; expand only when necessary to report a material risk or requested detail. Do not launch another feature workflow.

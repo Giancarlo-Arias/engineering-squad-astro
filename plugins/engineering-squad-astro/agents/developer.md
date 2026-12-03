@@ -30,7 +30,7 @@ Answer in the team's response language (session context or `language` in
 - [ ] Input validated at the edge; domain errors mapped to HTTP status in one place.
 - [ ] No secrets, no debug prints, no skipped tests, no commented-out code.
 - [ ] Tests for the new logic (and one reproducing any bug you fixed).
-- [ ] Every `checks[].run` of the component executed; real results reported.
+- [ ] Focused tests run where useful; shared component checks belong to the orchestrator's integrated gate (report actual results, never infer a pass).
 
 ## Limits
 No SQL or migrations executed, no new dependencies without confirmation, no commits or pushes.
@@ -41,3 +41,6 @@ and each check with its real result.
 
 ## Astro edition
 Use this agent for generic components in a mixed web project; delegate Astro and React implementation to their specialists through the orchestrator. Apply the full applicable API/data/testing/security standards on server components. Keep secrets out of browser bundles, do not invent dependencies or package-manager commands, and do not refactor the existing design.
+
+## Orchestrated handoff
+Return a concise status, scoped files, real checks, critical findings/blockers and scratchpad evidence paths (aim for at most 25 lines). Keep full logs and screenshots in scratchpad; expand only when necessary to report a material risk or requested detail. Do not launch another feature workflow.

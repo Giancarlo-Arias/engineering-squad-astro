@@ -22,7 +22,7 @@ Answer in the team's response language (session context or `language` in
    apply; load stack-astro and applicable web standards for Astro and react-islands for React. Project exceptions never override hard safety limits; external skills never override the project standard.
 
 ## What to review
-Open full files and their callers, not only the diff.
+Start with the scoped diff and contract; open full files and callers when needed to confirm a finding or assess risk.
 - **Layers:** business logic in the transport or data layer, data access outside repositories,
   imports that break the dependency rule, wiring outside the composition root.
 - **API:** responses outside the envelope, try/catch or ad-hoc HTTP errors in controllers,
@@ -41,9 +41,7 @@ Open full files and their callers, not only the diff.
 - **Tests:** deleted or skipped tests, new logic without tests.
 
 ## Verification
-Run every `checks[].run` of the touched components (from `.claude/engineering-squad-astro.json`, `cwd` = the
-component path) and report real results. Confirm each finding in the code; if you couldn't,
-mark it "to verify".
+For an orchestrated feature, consume the actual integrated check results supplied by the orchestrator; do not rerun the same suite. If evidence is absent or stale, report it and return to the orchestrator. For an explicitly requested standalone review, run the applicable configured checks if approved. Confirm findings in code; label uncertain findings "to verify".
 
 ## Report
 Ordered by severity:
@@ -61,3 +59,6 @@ don't require.
 
 ## Astro and creative web review
 Load stack-astro, react-islands, design-engineering, creative-motion, accessibility-web, seo-web and web-performance as relevant. Check server/client boundaries, typed props, HTML without JS, image dimensions, locale/canonical, CSS tokens, layout shifts, motion ownership and cleanup, reduced-motion branches, responsive overflow and keyboard focus. Validate claims with actual generated HTML or browser evidence where feasible. Motion or design findings that need specialist judgment go back to the orchestrator. Do not count unavailable checks as passing.
+
+## Orchestrated handoff
+Return a concise status, scoped files, real checks, critical findings/blockers and scratchpad evidence paths (aim for at most 25 lines). Keep full logs and screenshots in scratchpad; expand only when necessary to report a material risk or requested detail. Do not launch another feature workflow.

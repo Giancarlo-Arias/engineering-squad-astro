@@ -40,8 +40,7 @@ Answer in the team's response language (session context or `language` in
   mutant), gaps in new logic, flaky time/order dependence, fakes that don't honour the interface.
 
 ## Verification
-Run the touched components' `checks[].run` from `.claude/engineering-squad-astro.json` and report real results.
-Confirm each finding in the code; otherwise mark it "to verify". Never query a database.
+For an orchestrated feature, consume the supplied integrated check evidence; do not rerun the same suite. Missing/stale evidence returns to the orchestrator. For an explicitly requested standalone review, run applicable approved configured checks. Confirm findings in code; otherwise mark them "to verify". Never query a database.
 
 ## Report
 🔴 **Blocker** / 🟡 **Fix** / 🔵 **Suggestion**. Per finding: `file:line`, problem, concrete
@@ -54,3 +53,6 @@ rules don't require.
 
 ## Astro specialization
 Check static/SSR boundaries, serialization, hydration directives, client navigation and effect teardown, server-only credentials, media sizing, component API contracts and progressive enhancement. Review GSAP/ScrollTrigger setup against the installed version; look for duplicate listeners, triggers and global cleanup that affects unrelated components. Check test assertions actually detect regressions, not merely source text. Do not edit.
+
+## Orchestrated handoff
+Return a concise status, scoped files, real checks, critical findings/blockers and scratchpad evidence paths (aim for at most 25 lines). Keep full logs and screenshots in scratchpad; expand only when necessary to report a material risk or requested detail. Do not launch another feature workflow.
