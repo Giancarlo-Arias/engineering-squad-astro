@@ -1,0 +1,11 @@
+{
+  "name": "static-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "5.16.6"
+  }
+}

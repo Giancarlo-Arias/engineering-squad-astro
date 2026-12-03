@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - name: Check credentials
         id: credentials
         env:
@@ -26,7 +26,8 @@ jobs:
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::No API key; live evaluation not run."
+            echo "::error::No API key; live evaluation not run."
+            exit 1
           else
             echo "available=true" >> "$GITHUB_OUTPUT"
           fi
@@ -36,4 +37,4 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           npm install -g @anthropic-ai/claude-code
-          node evals/run.mjs --case astro-no-js-content --runs 1
+          node evals/run.mjs --case astro-no-js-content --runs 1 --yes

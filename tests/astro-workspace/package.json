@@ -1,0 +1,11 @@
+{
+  "name": "astro-workspace-smoke",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

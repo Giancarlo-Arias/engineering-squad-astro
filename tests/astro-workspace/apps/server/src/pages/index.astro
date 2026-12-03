@@ -1,0 +1,7 @@
+---
+import Deferred from "../components/Deferred.astro";
+---
+<html lang="en"><head><title>Workspace server</title></head><body>
+<h1>Workspace SSR app</h1>
+<Deferred server:defer label="Runtime island"><p id="fallback" slot="fallback">Loading server island</p></Deferred>
+</body></html>

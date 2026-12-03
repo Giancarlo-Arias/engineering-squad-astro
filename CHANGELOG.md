@@ -6,3 +6,9 @@
 - Shared verification harness, local-only curator, Astro fixtures and CI.
 - Pinned external web and motion skills with source inventory and license notices.
 - Live model evaluation is manual and requires separately configured credentials.
+
+### Workspace and permission verification
+- Restore scoped Core MCP read/approval/deny permissions in the Astro namespace.
+- Detect common npm/pnpm/Yarn/Bun shared workspace roots and verify per Astro app, without rewriting lockfiles during adoption.
+- Add actual npm and pnpm workspace builds and a Node adapter server-island smoke test to CI.
+- Make the explicitly authorized manual live evaluation execute rather than merely print its cost ceiling; absent credentials are an explicit failure.

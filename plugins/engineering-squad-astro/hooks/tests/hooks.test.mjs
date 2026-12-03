@@ -798,3 +798,16 @@ describe("Astro-specific hooks", () => {
     assert.equal(decision(fileTool("mcp__github__get_file_contents",{})),"allow");
   });
 });
+
+it("restored MCP permissions preserve read, approval and deny boundaries",()=>{
+ const dir=tempDir();
+ const call=(tool,env={})=>decision(runHook("guard.mjs",{tool_name:tool,tool_input:{},cwd:dir},env));
+ const ns="mcp__plugin_engineering-squad-astro_";
+ assert.equal(call(ns+"github__get_file_contents"),"allow");
+ assert.equal(call(ns+"github__create_pull_request"),"ask");
+ assert.equal(call(ns+"github__add_issue_comment"),"ask");
+ assert.equal(call(ns+"github__add_issue_comment",{ENGINEERING_SQUAD_ASTRO_UNATTENDED:"1"}),"deny");
+ assert.equal(call(ns+"github__pull_request_review_write"),"deny");
+ assert.equal(call(ns+"atlassian__deleteIssue"),"deny");
+ assert.equal(call(ns+"atlassian__getJiraIssue"),"allow");
+});

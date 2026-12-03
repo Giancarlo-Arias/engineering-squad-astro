@@ -16,7 +16,7 @@ Templates live in `${CLAUDE_SKILL_DIR}/templates/`. The configuration format is 
 - Existing project: inspect every deployable/testable unit by its Astro dependency and configuration, excluding dependencies, caches and build outputs. Inspect Git remotes and branches, existing CI, lockfiles, workspace declarations, lint/format/test configs and deployment files.
 - Identify Astro by its declared dependency; React islands are part of Astro, not independently adopted React applications. Shared utilities or server modules belong to their Astro project. Unrelated projects are outside scope; never install other Engineering Squad packs automatically.
 - New project: identify route/content structure, static or request-time rendering, adapter/deploy target, package manager/version, localization, required integrations and checks. Show an initialization plan based on the official installed-version documentation; initialize only after authorization, then run adoption on the created manifests. Do not invent a framework version, adapter, package or script.
-- Use the plan mode of `node "${CLAUDE_PLUGIN_ROOT}/harness/adopt.mjs"` to detect standalone Astro components and propose checks/CI. For shared-lockfile Astro workspaces or conflicting markers, inspect the actual workspace manager and define explicit components with the correct working directory, setup and scoped checks. If the script reports an ambiguous layout, do not ignore it; resolve the config manually.
+- Use the plan mode of `node "${CLAUDE_PLUGIN_ROOT}/harness/adopt.mjs"` to detect standalone and common shared-lockfile Astro workspace components and propose checks/CI. Verify package membership, inherited package manager/version and setupPath at the installation root, with each check scoped to its component. Complex patterns, conflicting markers, nested locks or unsupported layouts require an explicit reviewed plan; do not guess.
 - Record each component's name, path, stack, agent, package manager, lockfile, Node version, actual scripts, rendering/adapter and local start command. Existing conventions take priority over generated defaults; do not replace working tooling without authorization.
 
 ## 2. `.claude/engineering-squad-astro.json` ✋
@@ -70,7 +70,9 @@ Give the user what only a person can do (mark what you could verify as done):
 3. Deploy platform settings (wait for CI, root directories, environment variables by name).
 4. If there is a database, document the reviewed migrations for a human to execute; never run production migrations automatically.
 5. MCP credentials as environment variables (`GITHUB_PAT` for the `github` MCP; other approved integrations) and OAuth with `/mcp` for Atlassian.
-6. Node.js and package-manager versions matching the project; Node 22 is the repository CI baseline.
+6. Node.js and package-manager versions matching the project; Node 24 is the repository CI baseline.
 
 ## Limits
 Adoption never pushes, publishes, deploys or silently overwrites existing files. In unattended mode, do not bypass the explicit configuration checkpoints: return a plan and the unresolved approvals instead. The script automates the supported subset; the orchestrator remains responsible for reviewing existing files and all checkpoints.
+
+The permissions template includes the original Core's scoped GitHub/Atlassian MCP read, ask and deny rules under this plugin's namespace. Local commits use the configured identity; remote mutations require the applicable approval and remain subject to hard guardrails.

@@ -1,0 +1,2 @@
+# Shared workspace smoke
+The fixture contains independent Astro static and Node SSR applications that share a workspace lockfile. scripts/workspace-smoke.mjs copies it into a temporary directory, creates a lockfile only in that disposable copy, runs the plugin adoption CLI and copied shared verifier, checks production output and exercises the real Node server with Chromium. It verifies fallback without JS and personalized server-island rendering with JS. npm and pnpm run independently. The pinned fixture tests Astro 5, not every supported Astro version or deployment adapter.

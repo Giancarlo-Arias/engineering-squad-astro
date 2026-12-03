@@ -231,9 +231,11 @@ const protectedExtra = Array.isArray(config.protectedPaths) ? config.protectedPa
 const tool = input.tool_name ?? "";
 const data = input.tool_input ?? {};
 
-if (/^mcp__.*github.*(?:push|create_or_update_file|delete_file|create_branch|merge_pull_request|update_ref|create_commit|create_release|submit.*review)/i.test(tool)) {
+if (/^mcp__.*github.*(?:push|create_or_update_file|delete_file|create_branch|merge_pull_request|update_ref|create_commit|create_release|submit.*review|pull_request_review_write|create_and_submit_pull_request_review)/i.test(tool)) {
   block("remote-write", "Remote repository writes are reserved for the maintainer.");
 }
+if (/^mcp__.*atlassian.*(?:delete)/i.test(tool)) block("remote-write", "Destructive Atlassian operations are reserved for the maintainer.");
+if (/^mcp__.*(?:github.*(?:create_pull_request|add_issue_comment|add_comment_to_pending_review)|atlassian.*(?:create|update|transition|addComment|add_comment))/i.test(tool)) confirm("remote-write", "Remote MCP writes require explicit approval.");
 if (tool === "Bash" || tool === "PowerShell") {
   checkCommand(String(data.command ?? ""), protectedExtra);
 } else {

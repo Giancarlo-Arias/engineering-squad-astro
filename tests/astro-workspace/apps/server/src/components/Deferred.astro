@@ -1,0 +1,6 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+const value = Astro.cookies.get("smoke")?.value ?? "anonymous";
+---
+<p id="runtime">{label}: {value}</p>

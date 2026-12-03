@@ -163,7 +163,7 @@ Selecciona el idioma al configurar el plugin. Luego, dentro de tu proyecto Astro
 /engineering-squad-astro:verify
 ```
 
-`adopt` detecta proyectos Astro independientes y propone configuración, perfil, CI, permisos y revisión. `adopt new` guía la inicialización autorizada. Los workspaces compartidos requieren un plan explícito; no se sobrescriben archivos existentes.
+`adopt` detecta proyectos Astro independientes y propone configuración, perfil, CI, permisos y revisión. `adopt new` guía la inicialización autorizada. Los workspaces compartidos comunes se detectan automáticamente (lockfile de la raíz y checks por aplicación); los casos complejos o ambiguos requieren un plan explícito revisado. No se sobrescriben archivos existentes.
 
 Ejemplos:
 

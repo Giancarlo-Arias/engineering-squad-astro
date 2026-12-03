@@ -1,0 +1,12 @@
+{
+  "name": "server-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "5.16.6",
+    "@astrojs/node": "9.5.1"
+  }
+}

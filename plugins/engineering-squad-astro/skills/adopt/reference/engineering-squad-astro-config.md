@@ -63,7 +63,7 @@ This is an example, not a mandated runtime version. Adopt inspects the project; 
 | metrics | Local metrics recording, false to disable |
 
 ## Adoption and CI
-Run the plugin harness adopt.mjs with no flags for a proposed config and workflow. It detects independent Astro manifests, excludes common generated folders, and rejects ambiguous lockfile families and shared-workspace layouts. For shared workspaces construct a reviewed explicit plan using the actual setupPath and scoped scripts, then use --config <path>. The CLI --write creates only missing config, CI and copied verifier; it refuses existing targets. The adopt skill handles profile, permissions and repository-file merge checkpoints separately. Keep existing CI if it already represents the approved checks; show drift.
+Run the plugin harness adopt.mjs with no flags for a proposed config and workflow. It detects independent Astro manifests and common shared workspaces declared in package.json (npm/Yarn/Bun) or a simple pnpm-workspace.yaml packages block. Each matched Astro package uses the owning workspace lockfile and setupPath, with checks run in its own directory. Common *, **, ? and exclusion patterns are supported; complex glob/YAML syntax, missing or conflicting lockfiles and ambiguous layouts require a reviewed explicit plan via --config <path>. The CLI --write creates only missing config, CI and copied verifier; it refuses existing targets. The adopt skill handles profile, permissions and repository-file merge checkpoints separately. Keep existing CI if it already represents the approved checks; show drift.
 
 Every generated ci-name job invokes the copied verifier with --setup --component name. For local verification use the same copied file without --setup unless installation is approved. --component can be repeated; no scope means all components. A failed setup skips subsequent checks in that component; a failed check does not stop the remaining checks. Exit code is nonzero for failed/skipped checks. Identical local setup commands at the same resolved path are reused in one invocation; CI jobs run independently.
 
@@ -72,3 +72,6 @@ Use real scripts from the package manifest and CI, not guesses. Per-file formatt
 
 ## Security and metrics
 Treat config as executable project policy, review setup/check commands before running, and never accept untrusted changes that weaken the guard. ProtectedPaths and pattern exceptions do not grant permission to read secrets or publish. Hooks are not a sandbox. Metrics record names/counts locally, not prompts or source; disable with metrics:false or ENGINEERING_SQUAD_ASTRO_METRICS=off. See HOOKS.md and the README security model.
+
+## Shared workspace example
+An npm or pnpm root declaring apps/* with apps/web and apps/docs has two CI jobs. Both components share setupPath: "." and the root lockfile, while path is apps/web or apps/docs. Local verification installs once per unique setup command/root. CI installs separately per job. Independently locked sites that are not members retain their own setupPath. Preserve the real workspace declarations; do not create nested lockfiles to bypass detection.

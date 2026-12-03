@@ -32,22 +32,83 @@ function runtime(dir,pkg,root) {
   if(value && /^\d+(?:\.\d+){0,2}$/.test(value)) return {nodeVersion:value};
   return {nodeVersion:"24",runtimeNote:value ? "Review engines.node constraint: "+value : "Review default Node 24 before adopting"};
 }
+// Support common npm/Yarn/Bun manifest workspaces and pnpm block-list workspaces.
+// Reject ambiguous patterns instead of installing from an unrelated ancestor.
+function workspacePatterns(dir,pkg) {
+  const yaml=join(dir,"pnpm-workspace.yaml");
+  if(existsSync(yaml)){
+    const text=readFileSync(yaml,"utf8");
+    const lines=text.split(/\r?\n/);
+    const start=lines.findIndex(l=>/^packages\s*:/.test(l));
+    if(start<0)throw Error("Explicit workspace plan required: pnpm packages list missing");
+    if(!/^packages\s*:\s*(?:#.*)?$/.test(lines[start]))throw Error("Explicit workspace plan required: unsupported pnpm packages syntax");
+    const patterns=[];
+    for(const line of lines.slice(start+1)){
+      if(!line.trim()||/^\s*#/.test(line))continue;
+      if(/^\S/.test(line))break;
+      const m=line.match(/^\s+-\s+(.+?)\s*$/);
+      if(!m)throw Error("Explicit workspace plan required: unsupported pnpm packages syntax");
+      const value=m[1].replace(/\s+#.*$/,"").trim().replace(/^(['"])(.*)\1$/,"$2");
+      patterns.push(value);
+    }
+    if(!patterns.length)throw Error("Explicit workspace plan required: empty pnpm packages list");
+    return patterns;
+  }
+  const value=pkg?.workspaces;
+  if(value===undefined)return null;
+  const patterns=Array.isArray(value)?value:value?.packages;
+  if(!Array.isArray(patterns)||!patterns.length)throw Error("Explicit workspace plan required: unsupported workspaces");
+  return patterns;
+}
+function workspaceMatch(path,patterns) {
+  let include=false,exclude=false;
+  for(const raw of patterns){
+    if(typeof raw!=="string")throw Error("Explicit workspace plan required: invalid workspace pattern");
+    const negative=raw.startsWith("!"),g=(negative?raw.slice(1):raw).replace(/^\.\//,"").replace(/\/$/,"");
+    if(!g||g.startsWith("/")||g.split("/").includes("..")||/[\[\]{}()\\:#]/.test(g))throw Error("Explicit workspace plan required: complex workspace glob");
+    let pattern="";
+    for(let i=0;i<g.length;i++){
+      const ch=g[i];
+      if(ch==="*"&&g[i+1]==="*"){if(g[i+2]==="/"){pattern+="(?:.*/)?";i+=2;}else{pattern+=".*";i++;}}
+      else if(ch==="*")pattern+="[^/]*";
+      else if(ch==="?")pattern+="[^/]";
+      else pattern+=ch.replace(/[.+^$()|[\]\\]/g,"\\export function detect(root) {");
+    }
+    if(new RegExp("^"+pattern+"$").test(path)){if(negative)exclude=true;else include=true;}
+  }
+  return include&&!exclude;
+}
+function installRoot(dir,root,pkg) {
+  const local=lockNames.some(([,f])=>existsSync(join(dir,f)));
+  let owner=null;
+  for(let parent=dirname(dir);parent!==dir&&relative(root,parent)!==".."&&!relative(root,parent).startsWith(".."+(process.platform==="win32"?"\\":"/"));parent=dirname(parent)){
+    if(dir===root)break;
+    const file=join(parent,"package.json"),manifest=existsSync(file)?readJson(file):{};
+    const patterns=workspacePatterns(parent,manifest);
+    if(patterns&&workspaceMatch(portable(relative(parent,dir)),patterns)){owner={dir:parent,pkg:manifest};break;}
+    if(parent===root)break;
+  }
+  if(local&&owner)throw Error("Explicit workspace plan required: both local and shared lockfiles for "+portable(relative(root,dir)));
+  return owner??{dir,pkg};
+}
+
 export function detect(root) {
   root=resolve(root);
   const found=manifests(root).filter(x=>astroDep(x.pkg));
   if(!found.length)throw Error("No Astro dependency in this project; initialize Astro separately first");
-  const rootPkg=existsSync(join(root,"package.json"))?readJson(join(root,"package.json")):{};
-  if((rootPkg.workspaces || existsSync(join(root,"pnpm-workspace.yaml"))) && found.some(x=>x.dir!==root))
-    throw Error("Shared workspace detected: review package-manager root and scoped checks; provide --config <approved-plan.json>");
   const names=new Set(), ports=new Set();
   const components=found.map(({dir,pkg},i)=>{
     const path=portable(relative(root,dir))||".";
-    const locks=lockNames.filter(([,f])=>existsSync(join(dir,f)));
+    const owner=installRoot(dir,root,pkg);
+    const setupPath=portable(relative(root,owner.dir))||".";
+    const locks=lockNames.filter(([,f])=>existsSync(join(owner.dir,f)));
     const managers=[...new Set(locks.map(([m])=>m))];
-    if(managers.length!==1)throw Error("Exactly one lockfile family required for "+path+"; inspect workspaces manually");
-    const manager=managers[0],managerVersion=pkg.packageManager?.split("@").slice(1).join("@")?.split("+")[0];
+    if(managers.length!==1)throw Error("Exactly one lockfile family required for "+path+" at "+setupPath+"; review workspace or missing lockfile");
+    const manager=managers[0],declared=owner.pkg.packageManager??pkg.packageManager,managerVersion=declared?.split("@").slice(1).join("@")?.split("+")[0];
+    if(declared&&declared.split("@")[0]!==manager)throw Error("Workspace packageManager and lockfile conflict in "+setupPath);
+    if(owner.pkg.packageManager&&pkg.packageManager&&owner.pkg.packageManager!==pkg.packageManager)throw Error("Conflicting workspace packageManager in "+path);
     if(pkg.packageManager&&pkg.packageManager.split("@")[0]!==manager)throw Error("packageManager and lockfile conflict in "+path);
-    const yarnClassic=manager==="yarn"&&(managerVersion?.startsWith("1.")||(!managerVersion&&!existsSync(join(dir,".yarnrc.yml"))));
+    const yarnClassic=manager==="yarn"&&(managerVersion?.startsWith("1.")||(!managerVersion&&!existsSync(join(owner.dir,".yarnrc.yml"))));
     const setup={npm:"npm ci",pnpm:"pnpm install --frozen-lockfile",yarn:yarnClassic?"yarn install --frozen-lockfile":"yarn install --immutable",bun:"bun install --frozen-lockfile"}[manager];
     const scripts=pkg.scripts??{};
     if(typeof scripts.build!=="string"||!scripts.build.trim())throw Error("Astro build script missing in "+path);
@@ -63,7 +124,7 @@ export function detect(root) {
     const dev=scripts.dev&&port?{run:run("dev"),port,health:"http://localhost:"+port+"/"}:undefined;
     const deps={...pkg.dependencies,...pkg.devDependencies};
     const format=deps.prettier&&existsSync(join(dir,"node_modules","prettier","bin","prettier.cjs"))?[{glob:"**/*.{astro,ts,tsx,js,jsx,css,json,md}",run:["node","node_modules/prettier/bin/prettier.cjs","--write","{file}"]}]:[];
-    return {name,path,stack:"astro",agent:"engineering-squad-astro:astro-engineer",packageManager:manager,packageManagerVersion:managerVersion,lockfile:portable(relative(root,join(dir,locks[0][1]))),...runtime(dir,pkg,root),setup,checks:checks.map(name=>({name,run:run(name)})),format,lint:[],start:dev};
+    return {name,path,stack:"astro",agent:"engineering-squad-astro:astro-engineer",packageManager:manager,packageManagerVersion:managerVersion,lockfile:portable(relative(root,join(owner.dir,locks[0][1]))),...runtime(dir,pkg,owner.dir),setupPath,setup,checks:checks.map(name=>({name,run:run(name)})),format,lint:[],start:dev};
   });
   return {version:1,baseBranch:"main",components,forbidden:[],protectedPaths:[],stopCheck:true,builtinPatterns:true,subagentBuild:false,dependencies:{denied:[],review:[]}};
 }

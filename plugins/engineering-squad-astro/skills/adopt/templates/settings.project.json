@@ -31,7 +31,14 @@
       "Bash(git add*)",
       "Bash(git commit*)",
       "PowerShell(git add*)",
-      "PowerShell(git commit*)"
+      "PowerShell(git commit*)",
+      "mcp__plugin_engineering-squad-astro_github__get_*",
+      "mcp__plugin_engineering-squad-astro_github__list_*",
+      "mcp__plugin_engineering-squad-astro_github__search_*",
+      "mcp__plugin_engineering-squad-astro_github__pull_request_read",
+      "mcp__plugin_engineering-squad-astro_github__issue_read",
+      "mcp__plugin_engineering-squad-astro_atlassian__get*",
+      "mcp__plugin_engineering-squad-astro_atlassian__search*"
     ],
     "ask": [
       "Bash(git merge*)",
@@ -43,7 +50,10 @@
       "PowerShell(gh pr comment*)",
       "Bash(npx skills add*)",
       "Bash(npx skills update*)",
-      "PowerShell(Stop-Process*)"
+      "PowerShell(Stop-Process*)",
+      "mcp__plugin_engineering-squad-astro_github__create_pull_request",
+      "mcp__plugin_engineering-squad-astro_github__add_issue_comment",
+      "mcp__plugin_engineering-squad-astro_github__add_comment_to_pending_review"
     ],
     "deny": [
       "Bash(git push*)",
@@ -64,7 +74,15 @@
       "Bash(gh workflow run*)",
       "Bash(npm publish*)",
       "Bash(pnpm publish*)",
-      "PowerShell(gh release*)"
+      "PowerShell(gh release*)",
+      "mcp__plugin_engineering-squad-astro_github__merge_pull_request",
+      "mcp__plugin_engineering-squad-astro_github__push_files",
+      "mcp__plugin_engineering-squad-astro_github__create_or_update_file",
+      "mcp__plugin_engineering-squad-astro_github__delete_file",
+      "mcp__plugin_engineering-squad-astro_github__submit_pending_pull_request_review",
+      "mcp__plugin_engineering-squad-astro_github__create_and_submit_pull_request_review",
+      "mcp__plugin_engineering-squad-astro_github__pull_request_review_write",
+      "mcp__plugin_engineering-squad-astro_atlassian__*delete*"
     ]
   }
 }

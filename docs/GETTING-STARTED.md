@@ -11,7 +11,7 @@ Choose English, Español or Português. Restart the session to see the session-c
 ## 2. Adoption
 Open the Astro repository, not its parent folder. Run /engineering-squad-astro:adopt. For a new project use adopt new: approve the framework initialization plan first. The harness does not create a new Astro app itself.
 The command has eight checkpoints: detect Astro units and tools; propose config and real checks; create/merge the project profile; generate/merge CI, optional Claude Review, PR template, dependabot, CODEOWNERS and ignore rules; merge permissions; map bundled skills and inspect missing ones; report evidence-based technical debt; report manual setup.
-The harness plan is read-only. With approval it can create absent config, CI and verifier. Shared-workspace layouts require an explicit reviewed configuration; existing files require a reviewed merge. Never overwrite a working configuration.
+The harness plan is read-only. With approval it can create absent config, CI and verifier. Common shared workspaces are detected; ambiguous or complex layouts require an explicit reviewed configuration; existing files require a reviewed merge. Never overwrite a working configuration.
 Run /engineering-squad-astro:doctor, then /engineering-squad-astro:verify. Report failures and missing dependencies separately. A project build does not prove browser behavior.
 
 ## 3. Daily workflow
@@ -41,7 +41,7 @@ Some bundled design skills have Python/CLI or asset setup dependencies. Read the
 
 ## 5. Troubleshooting
 - No session context: restart after plugin installation and run doctor.
-- Missing config: adopt from the correct Astro root; inspect lockfiles and packageManager conflicts. Shared workspaces require an explicit plan.
+- Missing config: adopt from the correct Astro root; inspect lockfiles and packageManager conflicts. Review the detected workspace membership and setup root; only unsupported or ambiguous layouts need an explicit plan.
 - Existing CI: compare checks and manually merge rather than deleting existing files.
 - Hook deny: inspect the reason; never bypass it. Report false positives with redacted evidence.
 - Missing script or failed setup: use the real project tools and fix the cause with approval; never regenerate the lockfile silently.
