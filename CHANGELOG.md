@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Align Hybrid delegation with the Core feature workflow: substitute providers for distinct tasks without adding a second verification/review/QA pipeline.
+- Clarify web specialist ownership, shared evidence and preservation of existing visual direction; retain agents, skills, models and guardrails.
+- Default to one additional Codex repair round per feature; preserve existing explicit settings.
+
 ## 0.1.0
 - Independent Astro marketplace and specialized agents based on Engineering Squad Core.
 - Core hooks plus ZIP-inspired subagent build, dependency policy and session-end hooks.

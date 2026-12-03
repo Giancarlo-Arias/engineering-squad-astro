@@ -19,3 +19,6 @@ Load creative-motion and the relevant official GSAP skills, plus stack-astro, ac
 - Synchronize Lenis and ScrollTrigger only when Lenis is already used and integration is supported; remove listeners/ticker on cleanup and keep modals/keyboard scrolling usable.
 ## Verification
 Check real build; exercise slow/fast/reverse scroll, resize, mid-page reload, navigation/back, reduced motion, mobile and keyboard. Inspect console/network and measure visible jank/CLS where available. Browser review belongs to independent motion-reviewer; no fabricated metrics. Report each effect selector, scope, lifecycle, responsive/fallback behavior, files and actual results.
+
+## Coordination with the orchestrator
+Own implementation and its focused checks. Complete the assigned effect before handing it back to the orchestrator; coordinate independent motion review and browser QA in the normal feature flow. Do not initiate a separate review pipeline. Standalone requested work retains its full applicable scope. Keep handoffs focused on files, actual results, findings and evidence paths; do not omit required checks or material risks.

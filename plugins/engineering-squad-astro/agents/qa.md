@@ -40,3 +40,6 @@ Use test users only; if you don't have them, ask. Never use production credentia
 
 ## Astro browser matrix
 In addition to the full flow above, test production preview when configured (development mode is not production evidence). Capture desktop, tablet and mobile at top/mid/end; include agreed breakpoints and reference comparisons. Test slow/fast/reverse scrolling, resize, mid-page reload, route swaps/back navigation, no JavaScript where relevant, reduced motion, real links and forms, overflow, focus, and console/network failures. Check API flows only if they exist. Record environment, route, viewport, actual result and artifact path; do not fabricate screenshots or metrics. Keep captures outside the repo.
+
+## Coordination with the orchestrator
+Own end-to-end user flows and basic regression coverage. When specialist review is assigned, share route/viewport/browser evidence and coordinate their distinct visual, motion, accessibility, SEO or performance criteria. Repeat a case only if evidence is insufficient, a changed scope invalidates it, or independence requires it. Standalone requested work retains its full applicable scope. Keep handoffs focused on files, actual results, findings and evidence paths; do not omit required checks or material risks.
