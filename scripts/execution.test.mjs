@@ -65,3 +65,47 @@ test("doctor never claims real model access without invocation",()=>{
  const r=doctor(hybrid,args=>({status:args[0]==="login"?1:0}));
  assert.equal(r.ok,false);assert.equal(r.cliAvailable,true);assert.equal(r.authenticated,false);assert.match(r.liveModelAccess,/not verified/);
 });
+
+test("Core-style default permits one additional Codex repair; explicit adopted settings survive",()=>{
+ assert.equal(execution(hybrid).maxRepairRounds,1);
+ assert.equal(execution({execution:{mode:"hybrid",maxRepairRounds:2}}).maxRepairRounds,2);
+ assert.equal(execution({execution:{mode:"hybrid",maxRepairRounds:0}}).maxRepairRounds,0);
+});
+test("Native and Hybrid implementation failures are repairable with the same real project verifier",async()=>{
+ const {verify}=await import("../plugins/engineering-squad-astro/harness/verify.mjs");
+ const {copyFileSync}=await import("node:fs");
+ for(const mode of ["native","hybrid"]){
+  const dir=fixture();let candidate;
+  try{
+   // Use a standalone assertion script: nested node --test inherits the parent test context.
+   const config={execution:{mode},components:[{name:"web",path:".",checks:[{name:"motion",run:'"'+process.execPath+'" motion.check.mjs'}]}]};
+   writeFileSync(join(dir,"effect.mjs"),"export const cleanup=()=>false;");
+   writeFileSync(join(dir,"motion.check.mjs"),"import assert from 'node:assert/strict';import {cleanup} from './effect.mjs';assert.equal(cleanup(),true);");
+   assert.equal(verify(config,dir)[0].ok,false);
+   if(mode==="native"){
+    assert.equal(route(config,"implementation").provider,"claude");
+    writeFileSync(join(dir,"effect.mjs"),"export const cleanup=()=>true;");
+   }else{
+    const repair=delegate(config,dir,{role:"implementation",prompt:"Repair cleanup only",readFiles:["motion.check.mjs"],writeFiles:["effect.mjs"]},(_,{cwd})=>{
+      writeFileSync(join(cwd,"effect.mjs"),"export const cleanup=()=>true;");return {status:0,stdout:"fixed"};
+    });
+    candidate=repair.candidateDir;
+    assert.equal(verify(config,dir)[0].ok,false);
+    copyFileSync(join(candidate,"effect.mjs"),join(dir,"effect.mjs"));
+   }
+   assert.equal(verify(config,dir)[0].ok,true);
+   assert.equal(route(config,"qa").provider,"claude");
+   assert.equal(route(config,"review").provider,"claude");
+  }finally{if(candidate)rmSync(candidate,{recursive:true,force:true});rmSync(dir,{recursive:true,force:true});}
+ }
+});
+test("complex design and motion routing retains creative specialists and read-only research",()=>{
+ for(const mode of ["native","hybrid"]){
+  const config={execution:{mode}};
+  assert.deepEqual(route(config,"design"),{provider:"claude",model:"sonnet"});
+  assert.deepEqual(route(config,"qa"),{provider:"claude",model:"sonnet"});
+  assert.equal(route(config,"implementation").provider,mode==="hybrid"?"codex":"claude");
+  assert.equal(route(config,"audit").provider,mode==="hybrid"?"codex":"claude");
+  if(mode==="hybrid")assert.equal(route(config,"audit").sandbox,"read-only");
+ }
+});

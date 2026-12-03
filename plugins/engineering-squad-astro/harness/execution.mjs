@@ -7,7 +7,7 @@ import {isProtectedPath} from "../hooks/scripts/lib.mjs";
 
 export const DEFAULT_EXECUTION=Object.freeze({
  mode:"native",implementationModel:"gpt-6.1-terra",researchModel:"gpt-6-luna",
- implementationEffort:"high",researchEffort:"low",auditEffort:"medium",maxRepairRounds:2
+ implementationEffort:"high",researchEffort:"low",auditEffort:"medium",maxRepairRounds:1
 });
 export function execution(config={}){
  const raw=config.execution??{};
