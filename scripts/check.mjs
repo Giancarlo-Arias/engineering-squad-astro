@@ -30,6 +30,9 @@ for(const [folder,names,suffix] of [["skills",firstParty,"/SKILL.md"],["agents",
   if(content.length<300)errors.push("Incomplete first-party definition "+path);
  }
 }
+// Optional upstream Python QA must not become an automatically loaded skill.
+const optionalQA=readFileSync(join(plugin,"skills/webapp-testing/SKILL.md"),"utf8").split(/^---\s*$/m)[1]??"";
+if(!/^disable-model-invocation:\s*true\s*$/m.test(optionalQA))errors.push("Python webapp-testing must remain explicit invocation only");
 const hooks=JSON.parse(readFileSync(join(plugin,"hooks/hooks.json"),"utf8")).hooks;
 for(const entries of Object.values(hooks))for(const entry of entries)for(const hook of entry.hooks??[]){
  const script=hook.args?.find(x=>x.startsWith("$"+"{CLAUDE_PLUGIN_ROOT}/"));

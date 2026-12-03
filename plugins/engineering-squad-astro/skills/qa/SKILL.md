@@ -10,3 +10,5 @@ Delegate to the `qa` agent the test of this flow: **$ARGUMENTS**
 - If the app isn't running, the agent starts it (like `/engineering-squad-astro:run`).
 - Ask the user for test users when needed; never production credentials or data.
 - Return the agent's report: steps executed, result, findings with severity and screenshot paths.
+
+Use Playwright MCP for browser interaction and reuse existing Node.js Playwright tests. Do not automatically load optional Python webapp-testing or duplicate browser checks. Report gaps and request approval before using that optional skill.

@@ -92,7 +92,7 @@ Las entradas con — conservan la configuración de su definición heredada; con
 | Diseño | Impeccable, Taste, UI/UX Pro Max, Frontend Design, Emil Design Engineering, shadcn |
 | Motion | Ocho skills oficiales de GSAP, skills de animación de Emil, creative-motion, Reanimate |
 | Creative graphics | SVG, Canvas, Three.js, WebGL e ingeniería de animaciones |
-| Calidad | SEO, accesibilidad, rendimiento, referencias visuales, QA y Webapp Testing |
+| Calidad | SEO, accesibilidad, rendimiento, referencias visuales, QA; Webapp Testing (opcional, invocación explícita) |
 | Web moderna | Google Modern Web Guidance, Vercel React Best Practices e integración con Web Interface Guidelines |
 | Estándares | Core, arquitectura, API, pruebas, seguridad y GitHub |
 
@@ -152,7 +152,7 @@ El mismo Core ofrece **Claude Native** (predeterminado) y **Claude + Codex Hybri
 
 ## Instalación
 
-Requisitos: Claude Code, Node.js compatible con tu versión de Astro (24 como propuesta si no hay versión fijada), Git y el gestor de paquetes de tu proyecto Astro. Playwright y otras herramientas opcionales pueden necesitar dependencias adicionales.
+Requisitos: Claude Code, Node.js compatible con tu versión de Astro (24 como propuesta si no hay versión fijada), Git y el gestor de paquetes de tu proyecto Astro. Playwright MCP y las pruebas existentes de Playwright Test con Node.js son las herramientas principales de QA. Webapp Testing en Python es opcional y solo se invoca explícitamente; no requiere instalar Playwright para Python en el flujo habitual.
 
 ```text
 /plugin marketplace add Giancarlo-Arias/engineering-squad-astro

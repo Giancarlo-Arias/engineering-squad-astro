@@ -17,3 +17,8 @@
 - Add per-project Native/Hybrid selection and configurable Terra/Luna routing under Opus orchestration.
 - Isolate explicitly scoped Codex candidates and require Claude review/integration and real project checks.
 - Add non-billable execution routing, isolation and failure tests; live account access remains an explicit diagnostic.
+
+### Browser QA defaults
+- Keep Playwright MCP and existing Node.js Playwright tests as the primary QA tools in both modes.
+- Disable automatic invocation of the bundled upstream Python webapp-testing skill; preserve it for explicit optional use.
+- Avoid redundant browser checks and excessive artifacts without dropping required coverage.

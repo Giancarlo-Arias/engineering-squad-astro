@@ -2,9 +2,12 @@
 name: webapp-testing
 description: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.
 license: Complete terms in LICENSE.txt
+disable-model-invocation: true
 ---
 
 # Web Application Testing
+
+**Astro edition integration policy:** This upstream skill is optional and explicitly user-invoked only. Playwright MCP and existing Node.js Playwright Test suites are the normal QA tools. Use this Python helper only for a specific gap after user approval. Never install Python Playwright or duplicate equivalent successful checks automatically. The upstream instructions below apply only after this optional skill is requested.
 
 To test local web applications, write native Python Playwright scripts.
 

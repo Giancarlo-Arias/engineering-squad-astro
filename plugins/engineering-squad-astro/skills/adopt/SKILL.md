@@ -77,3 +77,5 @@ Give the user what only a person can do (mark what you could verify as done):
 Adoption never pushes, publishes, deploys or silently overwrites existing files. In unattended mode, do not bypass the explicit configuration checkpoints: return a plan and the unresolved approvals instead. The script automates the supported subset; the orchestrator remains responsible for reviewing existing files and all checkpoints.
 
 The permissions template includes the original Core's scoped GitHub/Atlassian MCP read, ask and deny rules under this plugin's namespace. Local commits use the configured identity; remote mutations require the applicable approval and remain subject to hard guardrails.
+
+Browser QA defaults to the bundled Playwright MCP and existing Node.js Playwright Test scripts. Do not recommend or install Python Playwright as a routine dependency. The bundled upstream webapp-testing skill is optional, explicit user-invocation only, for specific unmet automation needs.

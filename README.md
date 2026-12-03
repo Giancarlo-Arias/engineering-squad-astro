@@ -92,7 +92,7 @@ Model entries marked — use the configuration of the inherited agent definition
 | Design | Impeccable, Taste, UI/UX Pro Max, Frontend Design, Emil Design Engineering, shadcn |
 | Motion | Eight official GSAP skills, Emil animation skills, creative-motion, Reanimate |
 | Creative graphics | SVG, Canvas, Three.js, WebGL and motion engineering |
-| Quality | SEO, accessibility, performance, visual references, browser QA, Webapp Testing |
+| Quality | SEO, accessibility, performance, visual references, browser QA; Webapp Testing (optional, explicit invocation) |
 | Modern web | Google Modern Web Guidance; Vercel React Best Practices and a Web Interface Guidelines integration |
 | Standards | Core, architecture, API, testing, security, GitHub |
 
@@ -152,7 +152,7 @@ The same Core supports **Claude Native** (default) and **Claude + Codex Hybrid**
 
 ## Install
 
-Requirements: Claude Code, Node.js compatible with your Astro version (24 proposed if no runtime is pinned), Git, and the package manager used by your Astro project. Playwright browser testing and some optional skills need their own runtime dependencies.
+Requirements: Claude Code, Node.js compatible with your Astro version (24 proposed if no runtime is pinned), Git, and the package manager used by your Astro project. Playwright MCP and existing Node.js Playwright Test scripts are the default QA tools. Python-based Webapp Testing is optional and explicitly user-invoked only; do not install Python Playwright for normal QA.
 
 ```text
 /plugin marketplace add Giancarlo-Arias/engineering-squad-astro
