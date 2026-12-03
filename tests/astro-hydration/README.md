@@ -1,0 +1,2 @@
+# Astro hydration smoke
+This isolated fixture uses pinned direct dependencies and a real Astro production build plus Chromium. It verifies initial HTML with JavaScript disabled, static React without hydration, and load/idle/visible/media/only client directives with actual interaction. It is a framework/harness smoke test, not a live Claude-agent evaluation. The test currently resolves transitive dependencies at install time; it does not certify all Astro versions or server-island deployment adapters.

@@ -1,7 +1,18 @@
 ---
 name: creative-motion
-description: "GSAP, ScrollTrigger, Motion, Lenis, SVG and scroll storytelling."
+description: "Astro effect architecture, scroll sequences, lifecycle, responsive motion and accessible fallbacks."
 user-invocable: false
 ---
 
-Choose CSS for simple effects, GSAP for coordinated sequences and Motion for component interaction where appropriate. Define timeline, progress, ownership and fallback. Use stable data-motion contracts instead of incidental style classes. Register plugins once, scope contexts and media queries, return cleanup, revert/reinitialize on relevant Astro navigation events. Important content visible by default; never hide LCP or keyboard focus. Reduced motion removes pinning, scrub, parallax and continuous motion. Favor transform/opacity, batch reveals, avoid layout thrashing; refresh only after relevant size changes. Lazy-load expensive scenes. Preserve anchors, keyboard and modal scrolling if using Lenis. Verify reverse scrolling, resize, tablet/mobile and reduced motion. No debug markers in production. Official sources: https://gsap.com/docs/v3/ and https://motion.dev/docs/
+# creative-motion
+
+## Contract and ownership
+Before implementing, agree with the Astro engineer which section, selectors/data-effect attributes, trigger range, timeline, responsive behavior and reduced-motion fallback belong to the effect. Inspect existing registry and reuse compatible effects. Load the relevant pinned GSAP skills or official docs for the installed motion library. Do not introduce a second animation/scroll library without approval.
+## Lifecycle
+One reusable module per effect when the project structure permits; accept a scoped root and return cleanup. Register GSAP plugins in one registry, not repeatedly in components. Use gsap.context or gsap.matchMedia for owned timelines and ScrollTriggers. Keep cleanup for listeners, observers, timers, raf, tickers and scroll integration. Never kill other modules' triggers globally. Initialize idempotently and clean up at Astro navigation swaps, using the actual version's supported lifecycle. React islands use scoped unmount cleanup. Coordinate markup ownership; do not rewrite content to implement an effect.
+## Accessibility and responsive
+Content must be visible before JS runs and if JS fails. Apply hidden/transformed initial states only after the enhancement is ready. Reduced motion removes nonessential pin, scrub, parallax and automatic movement; preserve the same content and controls. Avoid flashes, provide pause for applicable persistent animation, maintain keyboard focus and scroll anchors, and preserve native modal scrolling. Use the same breakpoints as the design system; simplify expensive effects on small screens and touch. No hover-only content.
+## Performance
+Prefer transform/opacity for motion; measure exceptions. Avoid per-frame layout reads/writes, excessive triggers, permanent will-change and repeated refresh in scroll callbacks. Batch long lists where appropriate, invalidate responsive measurements and refresh after relevant geometry changes. Check pin spacing and transformed ancestors. Defer heavy canvas/WebGL/video; pause hidden or offscreen work. Synchronize existing Lenis only with compatible APIs and dispose owned ticker/listeners. Disable debug markers in production.
+## Verification
+Check actual build, slow/fast/reverse scroll, resize, middle-of-page reload, back/forward navigation, keyboard, reduced motion and mobile/touch. Inspect console and network; measure layout shift/frame cost only with real instrumentation. Independent motion-reviewer returns severity, reproduction, evidence and fix. Record no-JS and fallback behavior. Never fabricate visual results.

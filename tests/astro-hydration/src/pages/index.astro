@@ -1,0 +1,16 @@
+---
+import Counter from "../components/Counter.jsx";
+---
+<html lang="en">
+<head><title>Astro islands smoke</title></head>
+<body>
+<h1>Static content is visible without JavaScript</h1>
+<Counter id="static" />
+<Counter id="load" client:load />
+<Counter id="idle" client:idle />
+<Counter id="media" client:media="(min-width: 1000px)" />
+<Counter id="only" client:only="react"><span slot="fallback">Loading island</span></Counter>
+<div style="height: 3000px"></div>
+<Counter id="visible" client:visible />
+</body>
+</html>

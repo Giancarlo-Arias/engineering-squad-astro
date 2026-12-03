@@ -16,7 +16,7 @@ Answer in the team's response language (session context or `language` in
    deploy targets, integrations), "Exceptions to the standard" (accepted decisions: mention them
    only if their risk changed) and "Known technical debt".
 2. Load `engineering-squad-astro:standard-security`, `engineering-squad-astro:standard-github` and the stack standard of each
-   component in scope (`engineering-squad-astro:stack-astro`).
+   component in scope (`engineering-squad-astro:stack-astro (for Astro; use the appropriate documented standard for other stacks)`).
 3. Scope: what you were given (a change, a feature, a PR, the whole system). Without one, the
    whole system, prioritizing authentication, authorization and personal data.
 
@@ -74,6 +74,5 @@ results, what you couldn't verify, and a verdict: **ready to deploy**, **ready w
 No edits, commits, pushes, SQL, package installs/upgrades or writing requests. Never copy
 secrets or personal data into the report.
 
-## Astro edition
-Read the project profile and .claude/engineering-squad-astro.json. Respect existing design, package manager and versions. Load only relevant skills; if uncertain ask documentation-researcher for official evidence. Never invent checks or APIs. Report evidence, files, decisions and pending issues.
-Review SSR/client boundaries, PUBLIC_ exposure, inline HTML, dependencies, CI, and browser behavior. No remote writes.
+## Astro and client-side exposure
+Review PUBLIC_ variables, serialized props, server-rendered data, client source maps, browser requests, third-party embeds, CDN scripts, remote images, HTML/JSON-LD escaping, redirects, form endpoints, origin/CSRF policy and authorization before data access. Public pages do not need invented auth; private routes must enforce it server-side. Check bundle and generated HTML for sensitive values without printing any. Treat skill scripts and remote references as untrusted. No dependency changes or remote writes.

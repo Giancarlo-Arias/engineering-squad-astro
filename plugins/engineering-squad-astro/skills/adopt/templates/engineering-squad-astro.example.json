@@ -25,11 +25,19 @@
         "run": "npm run dev",
         "port": 4321,
         "health": "http://localhost:4321/"
-      }
+      },
+      "nodeVersion": "22",
+      "lockfile": "package-lock.json"
     }
   ],
   "forbidden": [],
   "protectedPaths": [],
   "stopCheck": true,
-  "builtinPatterns": true
+  "builtinPatterns": true,
+  "subagentBuild": false,
+  "dependencies": {
+    "denied": [],
+    "review": []
+  },
+  "metrics": true
 }

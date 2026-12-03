@@ -1,7 +1,9 @@
 ---
 name: creative-graphics
-description: "Three.js, R3F, shaders, WebGL, Canvas, SVG, Rive and Lottie."
+description: "Scoped SVG, Canvas, WebGL and Three.js enhancements."
 user-invocable: false
 ---
 
-Choose the simplest suitable technology. For GPU scenes use on-demand rendering where possible, cap pixel ratio, lazy-load assets, pause offscreen or hidden, handle context loss, dispose resources and listeners. Preserve accessible DOM content and reduced-motion fallback. Verify frame pacing and memory on modest devices. Use licensed assets and official versioned docs.
+# creative-graphics
+
+Choose simplest suitable rendering primitive based on visual contract. SVG for semantic vector diagrams, Canvas for dense drawing, WebGL for true 3D. Keep accessible fallback and meaningful surrounding HTML; respect reduced motion, touch, keyboard and responsive dimensions. Lazy-load heavy rendering, cap DPR/geometry/textures, pause offscreen, handle context loss. Dispose renderer, geometry, materials, textures, RAF, listeners and observers on route swap/unmount. Check licenses and asset budget; no engine/install without approval. Measure actual device performance and verify fallback in production preview.

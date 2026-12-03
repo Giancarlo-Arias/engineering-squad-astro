@@ -1,6 +1,9 @@
 ---
 name: web-design-guidelines
-description: Review UI accessibility and interaction design using the official Vercel Web Interface Guidelines.
+description: "Review web UI using project standards and official interface guidance."
+user-invocable: false
 ---
 
-Consult https://github.com/vercel-labs/web-interface-guidelines and read the applicable official guidance before auditing. Report concrete file:line findings with evidence. Combine with accessibility-web, visual-reference and browser-qa. Do not execute remote scripts. This is an original integration guide, not a copy of Vercel's skill.
+# web-design-guidelines
+
+Apply design-engineering, accessibility-web and web-performance first. Consult official Vercel Web Interface Guidelines when available; do not present this integration as a vendored full upstream package. Review interaction semantics, focus, forms, typography, content, animation, responsive states and performance. Distinguish objective violations from preferences; cite file:line, concrete scenario, fix and browser evidence. Do not edit as reviewer.

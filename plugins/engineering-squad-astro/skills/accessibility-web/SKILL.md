@@ -1,7 +1,9 @@
 ---
 name: accessibility-web
-description: "WCAG 2.2 AA, keyboard, forms, focus and motion."
+description: "WCAG-oriented web accessibility and motion verification."
 user-invocable: false
 ---
 
-Use native semantics and accessible names, labels, focus order and visible focus. Ensure forms have clear errors, dialogs trap/restore focus as appropriate, sufficient targets and contrast, keyboard and zoom. Respect reduced motion and avoid excessive flashing. Use automated axe if configured and manual checks; report unverified criteria.
+# accessibility-web
+
+Use the project's accessibility target, normally WCAG 2.2 AA where applicable. Semantic landmarks, heading order, native links/buttons, form labels/errors, useful alt, accessible names, status announcements and correct roles. Verify keyboard order, focus visible, no trap except managed dialogs, escape/return focus, contrast, zoom/reflow, touch targets, pointer alternatives and reduced motion. Content remains usable without enhancement; never trap focus inside animated hidden elements. Test actual browser keyboard and accessibility snapshot where available; automated scans complement manual checks. Report criterion, location, reproduction, expected/actual, severity and fix. Do not certify conformance from a limited audit.

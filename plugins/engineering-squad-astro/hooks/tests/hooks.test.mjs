@@ -772,3 +772,29 @@ it("protects the configured git identity",()=>{
   assert.equal(guardIn(dir,"Bash",{command:"git config user.name"}).json?.hookSpecificOutput?.permissionDecision??"allow","allow");
   assert.equal(guardIn(dir,"Bash",{command:"git config user.name Other"}).json?.hookSpecificOutput?.permissionDecision,"deny");
 });
+
+describe("Astro-specific hooks", () => {
+  it("enforces project package deny/review policy in command and manifest edits", () => {
+    const dir=tempDir();
+    writeFile(dir,".claude/engineering-squad-astro.json",JSON.stringify({dependencies:{denied:["blocked-package","@blocked/*"],review:["review-package"]}}));
+    const policy=(tool_name,tool_input,env={})=>runHook("dependency-policy.mjs",{tool_name,tool_input,cwd:dir},env);
+    assert.equal(decision(policy("Bash",{command:"pnpm add blocked-package@1.0.0"})),"deny");
+    assert.equal(decision(policy("Bash",{command:"npm install @blocked/example@2.0.0"})),"deny");
+    assert.equal(decision(policy("Bash",{command:"pnpm add review-package"})),"ask");
+    assert.equal(decision(policy("Bash",{command:"pnpm add review-package"},{ENGINEERING_SQUAD_ASTRO_UNATTENDED:"1"})),"deny");
+    assert.equal(decision(policy("Write",{file_path:join(dir,"package.json"),content:JSON.stringify({dependencies:{"blocked-package":"1.0.0"}})})),"deny");
+    assert.equal(decision(policy("Bash",{command:"pnpm add astro"})),"allow");
+  });
+  it("build hook is opt-in and ignores read-only agents", () => {
+    const dir=tempDir();
+    writeFile(dir,".claude/engineering-squad-astro.json",JSON.stringify({subagentBuild:false,components:[{name:"web",path:".",stack:"astro"}]}));
+    assert.equal(runHook("verify-build.mjs",{cwd:dir,agent_type:"astro-engineer"}).json,null);
+    writeFile(dir,".claude/engineering-squad-astro.json",JSON.stringify({subagentBuild:true,components:[{name:"web",path:".",stack:"astro"}]}));
+    assert.equal(runHook("verify-build.mjs",{cwd:dir,agent_type:"security"}).json,null);
+  });
+  it("blocks restored GitHub MCP repository writes", () => {
+    for(const tool of ["mcp__github__push_files","mcp__github__create_or_update_file","mcp__github__create_branch","mcp__github__merge_pull_request"])
+      assert.equal(decision(fileTool(tool,{})),"deny",tool);
+    assert.equal(decision(fileTool("mcp__github__get_file_contents",{})),"allow");
+  });
+});

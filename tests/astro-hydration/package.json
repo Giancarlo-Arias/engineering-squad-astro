@@ -1,0 +1,18 @@
+{
+  "name": "astro-hydration-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "astro": "5.16.6",
+    "@astrojs/react": "4.4.2",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

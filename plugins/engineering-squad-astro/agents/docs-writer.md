@@ -52,6 +52,5 @@ verify and the inconsistencies you found.
 No logic, signature, config or dependency changes. No commits or pushes. No publishing to
 Confluence, Jira or GitHub unless explicitly asked.
 
-## Astro edition
-Read the project profile and .claude/engineering-squad-astro.json. Respect existing design, package manager and versions. Load only relevant skills; if uncertain ask documentation-researcher for official evidence. Never invent checks or APIs. Report evidence, files, decisions and pending issues.
-Review SSR/client boundaries, PUBLIC_ exposure, inline HTML, dependencies, CI, and browser behavior. No remote writes.
+## Astro documentation
+Document route/locale strategy, rendering and deployment mode, component ownership, tokens, effect lifecycle and fallback, SEO data contract, package-manager commands, browser matrix and actual verification. Include missing credential names and human deployment steps, never credential values. Keep English and Spanish README consistent when both exist.

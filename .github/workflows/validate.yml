@@ -18,9 +18,22 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - name: Self-check (no API key)
         run: node scripts/check.mjs
+      - name: Evaluation fixtures (no API key)
+        run: node evals/run.mjs --dry-run
+      - name: Validate workflow YAML and generated CI templates
+        run: |
+          python3 -m pip install pyyaml
+          python3 scripts/check-yaml.py
+      - name: Astro hydration browser smoke (no API key)
+        run: |
+          cd tests/astro-hydration
+          npm install --no-audit --no-fund
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run test
       - name: UI UX search smoke check (no API key)
         run: python3 plugins/engineering-squad-astro/skills/ui-ux-pro-max/scripts/search.py "responsive landing" --stack astro
       - name: Claude plugin manifest validation (no API key)

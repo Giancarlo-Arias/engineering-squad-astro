@@ -50,8 +50,8 @@ Está construido sobre la arquitectura de [Engineering Squad](https://github.com
 | Componente | Contenido |
 |---|---|
 | Plugin | `engineering-squad-astro`, versión 0.1.0 |
-| Agentes | 18 definiciones especializadas |
-| Skills | 65 definiciones, incluidos comandos, estándares e integraciones externas |
+| Agentes | 20 definiciones especializadas |
+| Skills | 70 definiciones, incluidos comandos, estándares e integraciones externas |
 | Hooks | 7 scripts con responsabilidades específicas y utilidades compartidas |
 | Harness | Adopción, verificación e inspección estática de skills |
 | Métricas | Reportes locales y exportación anónima |
@@ -67,18 +67,20 @@ Está construido sobre la arquitectura de [Engineering Squad](https://github.com
 | `react-engineer` | Sonnet | Islands de React, estado y componentes interactivos. |
 | `design-engineer` | Sonnet | Dirección visual, diseño y sistemas responsive. |
 | `motion-engineer` | Sonnet | GSAP, ScrollTrigger, Motion, Lenis y ciclo de vida de animaciones. |
+| `motion-reviewer` | Sonnet | Revisión independiente de animaciones y ciclo de vida. |
 | `creative-developer` | Sonnet | Three.js, WebGL, canvas, SVG y creative coding. |
 | `seo-specialist` | Sonnet | SEO técnico, i18n, datos estructurados, AEO/GEO. |
 | `developer` | Sonnet | Implementación web general. |
-| `reviewer` · `code-reviewer` | — | Revisión independiente del código y estándar. |
+| `reviewer` · `code-reviewer` | Sonnet / Opus | Revisión independiente del código y estándar. |
 | `design-reviewer` | Sonnet | Revisión de fidelidad visual, layout y animación. |
-| `security` | — | Revisión de seguridad y riesgo de dependencias. |
+| `security` | Opus | Revisión de seguridad y riesgo de dependencias. |
 | `performance-auditor` | Haiku | Mide rendimiento y prioriza correcciones. |
 | `accessibility-auditor` | Haiku | Auditoría de accesibilidad y teclado. |
 | `documentation-researcher` | Haiku | Consulta documentación oficial para la versión instalada. |
 | `skill-curator` | Haiku | Busca e inspecciona skills externas. |
-| `qa` | Haiku | QA en navegador y regresiones responsive. |
+| `qa` | Sonnet | QA en navegador y regresiones responsive. |
 | `docs-writer` | — | Documentación y entrega técnica. |
+| `legacy-analyst` | Sonnet | Analiza sistemas web que migrarán a Astro. |
 
 Las entradas con — conservan la configuración de su definición heredada; consulta el archivo del agente para conocer los detalles.
 
@@ -115,6 +117,9 @@ Ejecuta los comandos dentro de Claude Code y añade la descripción o el objetiv
 | `/engineering-squad-astro:review` · `/engineering-squad-astro:deep-review` | Revisa el cumplimiento del estándar y la corrección técnica. |
 | `/engineering-squad-astro:security-audit` | Audita la seguridad de la aplicación y sus dependencias. |
 | `/engineering-squad-astro:ticket` | Implementa un ticket según sus criterios de aceptación. |
+| `/engineering-squad-astro:review-pr` | Revisión independiente de PR, resumen local. |
+| `/engineering-squad-astro:analyze-system` | Analiza un sistema para migrarlo a Astro. |
+| `/engineering-squad-astro:migration` | Escribe una migración para un módulo de servidor existente; nunca la ejecuta. |
 | `/engineering-squad-astro:commit` | Crea un commit local e informa identidad, mensaje, hash y checks. |
 | `/engineering-squad-astro:pr` | Prepara localmente la descripción de un PR. |
 | `/engineering-squad-astro:run` · `/engineering-squad-astro:qa` | Levanta servicios configurados y prueba flujos en un navegador. |
@@ -137,9 +142,13 @@ Ejecuta los comandos dentro de Claude Code y añade la descripción o el objetiv
 
 Se conserva la arquitectura de hooks del Core y se complementa con verificación de build de Astro, políticas de dependencias y registro del cierre de sesión, inspirados en la configuración Astro suministrada. Consulta [docs/HOOKS.md](docs/HOOKS.md). La verificación de subagentes se activa expresamente en la configuración del proyecto.
 
+## Islas e hidratación
+
+Astro y React sin directiva `client:*` generan HTML estático sin hidratar el componente. Se usa `client:load` para interacción inmediata, `client:idle` para tareas no críticas, `client:visible` bajo el pliegue, `client:media` según breakpoint y `client:only` únicamente con justificación y fallback. `server:defer` corresponde a islas de servidor y necesita un runtime compatible. El orquestador exige una decisión explícita de hidratación y QA de HTML sin JS, interacción real y navegación.
+
 ## Instalación
 
-Requisitos: Claude Code, Node.js (22 recomendado, igual que el CI del repositorio), Git y el gestor de paquetes de tu proyecto Astro. Playwright y otras herramientas opcionales pueden necesitar dependencias adicionales.
+Requisitos: Claude Code, Node.js compatible con tu versión de Astro (24 como propuesta si no hay versión fijada), Git y el gestor de paquetes de tu proyecto Astro. Playwright y otras herramientas opcionales pueden necesitar dependencias adicionales.
 
 ```text
 /plugin marketplace add Giancarlo-Arias/engineering-squad-astro
@@ -154,7 +163,7 @@ Selecciona el idioma al configurar el plugin. Luego, dentro de tu proyecto Astro
 /engineering-squad-astro:verify
 ```
 
-`adopt` inspecciona el manifiesto y lockfile, propone configuración y CI antes de escribir. Revisa la propuesta, el perfil y los permisos. Necesita un proyecto Astro con un script de build y gestor de paquetes identificable; si partes de una carpeta vacía, inicializa el proyecto por separado. No sobrescribas configuraciones existentes sin revisión.
+`adopt` detecta proyectos Astro independientes y propone configuración, perfil, CI, permisos y revisión. `adopt new` guía la inicialización autorizada. Los workspaces compartidos requieren un plan explícito; no se sobrescriben archivos existentes.
 
 Ejemplos:
 
@@ -172,7 +181,8 @@ Consulta [Inicio](docs/GETTING-STARTED.md), [Configuración](docs/CONFIG.md) y [
 | Servidor | Configuración |
 |---|---|
 | Playwright | Configuración MCP incluida mediante npx; puede requerir dependencias del navegador |
-| GitHub / Atlassian | No incluidos por defecto en esta edición; utiliza integraciones autorizadas existentes o herramientas locales disponibles |
+| GitHub | MCP opcional con GITHUB_PAT; alternativa gh de solo lectura |
+| Atlassian | MCP opcional; OAuth mediante /mcp |
 
 ## Harness y CI/CD
 

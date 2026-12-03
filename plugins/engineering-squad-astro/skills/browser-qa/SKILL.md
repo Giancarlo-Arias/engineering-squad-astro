@@ -1,7 +1,9 @@
 ---
 name: browser-qa
-description: "Playwright browser verification and visual regression."
+description: "Real browser QA matrix for Astro changes."
 user-invocable: false
 ---
 
-Use real production preview. Verify 360, 768, 1024 and 1440 CSS px or project-specific targets; reduced motion and JS disabled when relevant. Walk routes/forms/navigation, keyboard, console/network and scroll; measure overflow; capture screenshots. Test focus and behavior during animation. Keep logs/screenshots in scratch. Do not report a check as passed without execution.
+# browser-qa
+
+Read configured start/health and expected route, role and acceptance criteria. Start only needed services, prefer production preview for release evidence; store logs/screenshots outside repo and stop only owned processes. Test actual desktop/tablet/mobile, responsive overflow, links, forms, loading/error/empty/success, keyboard/focus, reduced motion, JS-disabled content, resize, scroll and client navigation/back where relevant. Inspect console/network and response status. Compare reference screenshots under equivalent viewport and data. Report route, viewport, steps, expected/actual, screenshot path, severity and verdict. Mark unavailable browser/tool/credential checks not run; never modify production code to pass QA.

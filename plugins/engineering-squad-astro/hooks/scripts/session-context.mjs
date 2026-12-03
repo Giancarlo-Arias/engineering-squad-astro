@@ -55,7 +55,7 @@ else if (hasConfig) {
   const components = (config.components ?? []).map((c) => `${c.name ?? c.path} (${c.stack ?? "generic"}, ${c.path})`);
   lines.push(`- ${CONFIG_PATH}: components ${components.length ? components.join("; ") : "none declared"}.`);
 } else {
-  lines.push(`- ${CONFIG_PATH} does not exist: /engineering-squad-astro:verify and the format hook use built-in defaults until /engineering-squad-astro:adopt creates it.`);
+  lines.push(`- ${CONFIG_PATH} does not exist: the format hook uses built-in defaults; verify requires an explicit reviewed configuration or manual checks until /engineering-squad-astro:adopt creates it.`);
 }
 
 for (const folder of new Set(["", ...(config.components ?? []).map((c) => c.path ?? "")])) {

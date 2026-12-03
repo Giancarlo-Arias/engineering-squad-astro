@@ -16,4 +16,27 @@ for(const path of [p,join(root,"scripts/astro.test.mjs"),join(root,"evals/tests/
  if(!existsSync(path)){errors.push("Missing test "+path);continue;}
  const r=spawnSync(process.execPath,["--test",path],{cwd:root,stdio:"inherit",timeout:180000});if(r.status!==0)errors.push("Failed: "+path);
 }
+// First-party contract and workflow validation (vendor metadata is validated by Claude).
+const plugin=join(root,"plugins/engineering-squad-astro");
+const firstParty=["standard-core","standard-architecture","standard-api","standard-data","standard-testing","standard-security","standard-github","adopt","feature","verify","doctor","review-pr","analyze-system","migration","stack-astro","react-islands","creative-motion"];
+const requiredAgents=["orchestrator","developer","reviewer","code-reviewer","security","qa","docs-writer","legacy-analyst","astro-engineer","react-engineer","motion-engineer","motion-reviewer","design-engineer","design-reviewer","creative-developer","seo-specialist","accessibility-auditor","performance-auditor","documentation-researcher","skill-curator"];
+for(const [folder,names,suffix] of [["skills",firstParty,"/SKILL.md"],["agents",requiredAgents,".md"]]){
+ for(const name of names){
+  const path=join(plugin,folder,name+suffix);
+  if(!existsSync(path)){errors.push("Missing first-party definition "+name);continue;}
+  const content=readFileSync(path,"utf8"),front=content.split(/^---\s*$/m)[1]??"";
+  if(!new RegExp("^name: [\"']?"+name+"[\"']?\\s*$","m").test(front))errors.push("Name mismatch "+path);
+  if(folder==="agents"&&!/^model:\s*(opus|sonnet|haiku|inherit)\s*$/m.test(front))errors.push("Missing model "+path);
+  if(content.length<300)errors.push("Incomplete first-party definition "+path);
+ }
+}
+const hooks=JSON.parse(readFileSync(join(plugin,"hooks/hooks.json"),"utf8")).hooks;
+for(const entries of Object.values(hooks))for(const entry of entries)for(const hook of entry.hooks??[]){
+ const script=hook.args?.find(x=>x.startsWith("$"+"{CLAUDE_PLUGIN_ROOT}/"));
+ if(script&&!existsSync(join(plugin,script.split("}/")[1])))errors.push("Missing hook script "+script);
+}
+for(const path of walk(root).filter(x=>/\.mjs$/.test(x)&&!x.includes("/reference/")&&!x.includes("/fixture/")&&!x.includes("/hidden/"))){
+ const r=spawnSync(process.execPath,["--check",path],{encoding:"utf8"});
+ if(r.status!==0)errors.push("Syntax error "+path+": "+r.stderr);
+}
 if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}else console.log("Repository checks passed");

@@ -58,3 +58,6 @@ change must respect.
 - Dependency audit (component `audit` command) before a deploy.
 - Production images: multi-stage, non-root user, no dev servers or hot reload, no secrets in any
   layer, dependencies installed from the lockfile, minimal base image.
+
+## Astro boundaries
+Treat serialized props, PUBLIC_ values, generated HTML, client bundles and source maps as public. Keep secrets and privileged SDKs on the server. Validate and authorize server endpoints; avoid unsafe set:html and escape JSON-LD safely. Assess dependencies and remote scripts, CSP, third-party embeds, form spam controls and open redirects. External skill execution requires approval; repository publication remains human-controlled.

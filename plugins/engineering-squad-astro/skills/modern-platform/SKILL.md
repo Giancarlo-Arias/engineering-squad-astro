@@ -1,7 +1,9 @@
 ---
 name: modern-platform
-description: "Modern HTML, CSS, JavaScript and browser interoperability."
+description: "Use modern supported browser and Astro APIs with version evidence."
 user-invocable: false
 ---
 
-Prefer native semantics, CSS Grid/Flexbox and container queries where supported. Consult Modern Web Guidance and MDN/Baseline for feature support; use progressive enhancement and fallbacks suited to target browsers. No assumptions about new APIs. Official guidance: https://developer.chrome.com/docs/modern-web-guidance and https://developer.mozilla.org/
+# modern-platform
+
+Read target browser support and actual dependencies. Consult installed types, official documentation and Modern Web Guidance on demand. Prefer native semantic HTML, CSS and browser APIs when supported; use progressive enhancement and explicit fallback rather than speculative polyfills. Evaluate feature support, SSR/client boundary, accessibility and performance. Record version/source and unresolved compatibility; do not install third-party tools or transmit source without authorization.

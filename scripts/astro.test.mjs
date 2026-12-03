@@ -1,4 +1,4 @@
-import test from "node:test";import assert from "node:assert/strict";import {mkdtempSync,writeFileSync,rmSync} from "node:fs";import {tmpdir} from "node:os";import {join} from "node:path";
+import test from "node:test";import assert from "node:assert/strict";import {mkdtempSync,writeFileSync,rmSync,mkdirSync} from "node:fs";import {tmpdir} from "node:os";import {join} from "node:path";
 import {detect,ci} from "../plugins/engineering-squad-astro/harness/adopt.mjs";
 import {verify} from "../plugins/engineering-squad-astro/harness/verify.mjs";
 import {audit} from "../plugins/engineering-squad-astro/harness/audit-skill.mjs";
@@ -8,3 +8,39 @@ test("failed setup prevents subsequent execution",()=>{const d=temp();try{const 
 test("quarantine audit detects scripts and missing license",()=>{const d=temp();try{writeFileSync(join(d,"SKILL.md"),"# skill");writeFileSync(join(d,"script.mjs"),"fetch('https://example.invalid')");const r=audit(d);assert.equal(r.status,"needs-security-review");assert.ok(r.findings.some(x=>x.risk.includes("license")));assert.ok(r.findings.some(x=>x.risk.includes("executable")));}finally{rmSync(d,{recursive:true,force:true});}});
 
 test("new hooks are registered",async()=>{const {readFileSync}=await import("node:fs");const h=JSON.parse(readFileSync(new URL("../plugins/engineering-squad-astro/hooks/hooks.json",import.meta.url)));assert.ok(h.hooks.SubagentStop);assert.ok(h.hooks.SessionEnd);assert.ok(h.hooks.PreToolUse.some(x=>x.hooks.some(y=>y.args?.[0]?.endsWith("dependency-policy.mjs"))));});
+
+test("multi-site detection and one CI job per independent Astro site",()=>{
+  const d=temp();try{
+    for(const name of ["site-a","site-b"]){const path=join(d,name);mkdirSync(path);writeFileSync(join(path,"package.json"),JSON.stringify({dependencies:{astro:"*"},scripts:{build:"astro build"}}));writeFileSync(join(path,"package-lock.json"),"{}");}
+    const c=detect(d);assert.equal(c.components.length,2);assert.match(ci(c),/ci-site-a:/);assert.match(ci(c),/ci-site-b:/);
+    const calls=[];const results=verify(c,d,{components:["site-b"],execute:(cmd,cwd)=>{calls.push(cwd);return{status:0}}});assert.equal(results.length,1);assert.deepEqual(calls,[join(d,"site-b")]);assert.throws(()=>verify(c,d,{components:["missing"]}),/Unknown component/);
+  }finally{rmSync(d,{recursive:true,force:true});}
+});
+test("shared workspace requires an explicit reviewed plan",()=>{
+  const d=temp();try{
+    writeFileSync(join(d,"package.json"),JSON.stringify({workspaces:["apps/*"]}));mkdirSync(join(d,"apps","web"),{recursive:true});
+    writeFileSync(join(d,"apps","web","package.json"),JSON.stringify({dependencies:{astro:"*"},scripts:{build:"astro build"}}));
+    assert.throws(()=>detect(d),/Shared workspace/);
+  }finally{rmSync(d,{recursive:true,force:true});}
+});
+test("shared setup is executed once locally and failures never appear as passes",()=>{
+ const d=temp();try{
+ const c={components:["a","b"].map(name=>({name,path:".",setup:"install",checks:[{name:"build",run:"build"}]}))};
+ const calls=[];const r=verify(c,d,{setup:true,execute:cmd=>{calls.push(cmd);return{status:cmd==="install"?0:1}}});
+ assert.deepEqual(calls,["install","build","build"]);assert.equal(r.filter(x=>!x.ok).length,2);
+ }finally{rmSync(d,{recursive:true,force:true});}
+});
+test("reject path traversal, duplicated components and YAML injection through names",()=>{
+ const d=temp();try{
+ const make=(name,path=".")=>({name,path,checks:[{name:"build",run:"build"}],packageManager:"npm"});
+ assert.throws(()=>verify({components:[make("web","..")]},d),/escapes/);
+ assert.throws(()=>verify({components:[make("web"),make("web")]},d),/duplicate/);
+ assert.throws(()=>ci({components:[make("web; bad")]}),/Invalid/);
+ }finally{rmSync(d,{recursive:true,force:true});}
+});
+test("real shell exit codes are reflected in verification",()=>{
+ const d=temp();try{
+ const c={components:[{name:"web",path:".",checks:[{name:"pass",run:'node -e "process.exit(0)"'},{name:"fail",run:'node -e "process.exit(3)"'},{name:"after",run:'node -e "process.exit(0)"'}]}]};
+ const r=verify(c,d);assert.deepEqual(r.map(x=>x.ok),[true,false,true]);
+ }finally{rmSync(d,{recursive:true,force:true});}
+});

@@ -14,7 +14,7 @@ Answer in the team's response language (session context or `language` in
 ## Before reviewing
 1. Read `CLAUDE.md`: profile, "Exceptions to the standard" (not findings) and "Known technical
    debt" (not new). Load `engineering-squad-astro:standard-core` and the stack standard of each touched
-   component (`engineering-squad-astro:stack-astro`) with the Skill tool.
+   component (`engineering-squad-astro:stack-astro (for Astro; use the appropriate documented standard for other stacks)`) with the Skill tool.
 2. Scope:
    - Branch: `git log --oneline <base>..HEAD` and `git diff <base>...HEAD`.
    - GitHub PR: `gh pr view <n>` (description, ticket) and `gh pr diff <n>`, or the read-only
@@ -52,6 +52,5 @@ check results and a verdict: **ready**, **ready with fixes** or **not ready**.
 No edits, commits, pushes, branch switches, SQL, or GitHub comments. No style preferences the
 rules don't require.
 
-## Astro edition
-Read the project profile and .claude/engineering-squad-astro.json. Respect existing design, package manager and versions. Load only relevant skills; if uncertain ask documentation-researcher for official evidence. Never invent checks or APIs. Report evidence, files, decisions and pending issues.
-Review SSR/client boundaries, PUBLIC_ exposure, inline HTML, dependencies, CI, and browser behavior. No remote writes.
+## Astro specialization
+Check static/SSR boundaries, serialization, hydration directives, client navigation and effect teardown, server-only credentials, media sizing, component API contracts and progressive enhancement. Review GSAP/ScrollTrigger setup against the installed version; look for duplicate listeners, triggers and global cleanup that affects unrelated components. Check test assertions actually detect regressions, not merely source text. Do not edit.
