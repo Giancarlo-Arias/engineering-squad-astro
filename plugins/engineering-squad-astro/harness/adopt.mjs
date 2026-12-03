@@ -72,7 +72,7 @@ function workspaceMatch(path,patterns) {
       if(ch==="*"&&g[i+1]==="*"){if(g[i+2]==="/"){pattern+="(?:.*/)?";i+=2;}else{pattern+=".*";i++;}}
       else if(ch==="*")pattern+="[^/]*";
       else if(ch==="?")pattern+="[^/]";
-      else pattern+=ch.replace(/[.+^$()|[\]\\]/g,"\\export function detect(root) {");
+      else pattern+=ch.replace(/[.+^$()|[\]\\]/g, "\\$&");
     }
     if(new RegExp("^"+pattern+"$").test(path)){if(negative)exclude=true;else include=true;}
   }
