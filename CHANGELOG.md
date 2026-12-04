@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 - Align Hybrid delegation with the Core feature workflow: substitute providers for distinct tasks without adding a second verification/review/QA pipeline.
 - Clarify web specialist ownership, shared evidence and preservation of existing visual direction; retain agents, skills, models and guardrails.
 - Default to one additional Codex repair round per feature; preserve existing explicit settings.

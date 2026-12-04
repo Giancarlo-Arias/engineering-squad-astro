@@ -49,7 +49,7 @@ Está construido sobre la arquitectura de [Engineering Squad](https://github.com
 
 | Componente | Contenido |
 |---|---|
-| Plugin | `engineering-squad-astro`, versión 0.1.0 |
+| Plugin | `engineering-squad-astro`, versión 0.1.1 |
 | Agentes | 20 definiciones especializadas |
 | Skills | 72 definiciones, incluidos comandos, estándares e integraciones externas |
 | Hooks | 7 scripts con responsabilidades específicas y utilidades compartidas |

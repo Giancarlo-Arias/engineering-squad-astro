@@ -49,7 +49,7 @@ Built on the architecture of [Engineering Squad](https://github.com/Giancarlo-Ar
 
 | Component | Contents |
 |---|---|
-| Plugin | `engineering-squad-astro`, version 0.1.0 |
+| Plugin | `engineering-squad-astro`, version 0.1.1 |
 | Agents | 20 specialized agent definitions |
 | Skills | 72 skill definitions, including commands, standards, and selected upstream integrations |
 | Hooks | 7 scripts with hook-specific responsibilities, plus shared utilities |
