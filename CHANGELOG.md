@@ -3,7 +3,7 @@
 ## 0.1.2
 - Scope generated CI to pull requests targeting the approved base branch and pushes to that branch; retain manual dispatch and per-component jobs.
 - Generate the advisory Claude Review workflow during adoption, with project language and branch filters; missing credentials remain visible rather than silently disabling review.
-- Add regression coverage for both workflows and document when container smoke jobs are appropriate.
+- Add regression coverage for both workflows.
 
 ## 0.1.1
 - Align Hybrid delegation with the Core feature workflow: substitute providers for distinct tasks without adding a second verification/review/QA pipeline.
