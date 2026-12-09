@@ -10,12 +10,13 @@
 #        - ANTHROPIC_API_KEY        (Anthropic API key), or
 #        - CLAUDE_CODE_OAUTH_TOKEN  (Pro/Max subscription: `claude setup-token`)
 #      and keep the matching line below uncommented.
-#   3. Keep it advisory: don't make claude-review a required check.
+#   3. Keep it advisory: do not make claude-review a required check. Eligible PRs may show a\n#      failed check until authentication is configured; do not hide real review failures.
 
 name: Claude Review
 
 on:
   pull_request:
+    branches: [<BASE BRANCH>]
     types: [opened, synchronize, ready_for_review, reopened]
 
 permissions:
@@ -58,8 +59,9 @@ jobs:
             You are the team's code reviewer. Write every comment in <RESPONSE LANGUAGE>.
 
             Before reviewing:
-            1. Read CLAUDE.md: the "Project profile", "Exceptions to the standard" (not findings)
-               and "Known technical debt" (don't report it as new).
+            1. If CLAUDE.md is present, read its "Project profile", "Exceptions to the standard"
+               (not findings) and "Known technical debt" (do not report it as new). Otherwise use
+               the tracked project configuration and mention the missing profile in the summary.
             2. Read .claude/engineering-squad-astro.json to know each component's stack and checks.
             3. Get the diff with `gh pr diff` and open the full files it touches, and their
                callers, to understand the real impact.
@@ -67,13 +69,12 @@ jobs:
             What to look for, in priority order:
             - Correctness bugs: edge cases, null/empty, time zones, concurrency, swallowed errors,
               regressions in callers.
-            - Security: endpoints without authentication or permission checks, IDOR, SQL not
-              parametrized, committed secrets (never repeat the value), sensitive data in logs or
-              responses, XSS.
-            - The standard: layers and dependency direction, the API envelope
-              { status, message, data, errors, meta } in camelCase, central error handling (no
-              try/catch in controllers), forbidden data libraries per the stack, migrations with
-              unique numbers, frontend API client and permission gate.
+            - Security: XSS, exposed server secrets (never repeat values), unsafe client/server boundaries,
+              and missing authorization or input validation on actual server endpoints.
+            - Astro standard: correct static/SSR boundaries, typed props, appropriate island hydration,
+              accessible rendered HTML, SEO metadata and locale, responsive layouts, reduced motion,
+              animation cleanup, asset sizing and performance. Apply backend rules only if relevant
+              to the actual project and its documented standard.
             - Tests: new logic without tests, deleted or skipped tests, tests that would not fail
               if the bug came back.
 

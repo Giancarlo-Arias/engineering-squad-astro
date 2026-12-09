@@ -134,6 +134,17 @@ function plainVersion(value) {
   return value;
 }
 const q = JSON.stringify;
+function baseBranch(config) {
+  const branch=config.baseBranch??"main";
+  if(typeof branch!=="string"||!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(branch)||branch.includes("..")||branch.includes("//")||branch.endsWith("/")||branch.endsWith("." )||branch.split("/").some(part=>part.startsWith(".")||part.endsWith(".lock")))throw Error("Provide a literal baseBranch (not a branch glob)");
+  return branch;
+}
+export function claudeReview(config) {
+  const language=config.language??"English";
+  if(typeof language!=="string"||!language.trim()||/[\r\n\x00-\x1f]/.test(language)||language.includes("${{"))throw Error("Provide a single-line response language");
+  const template=readFileSync(new URL("../skills/adopt/templates/github/claude-review.yml",import.meta.url),"utf8");
+  return template.replace("branches: [<BASE BRANCH>]",()=> "branches: ["+q(baseBranch(config))+"]").replace("<RESPONSE LANGUAGE>",()=>language);
+}
 export function ci(config) {
   if(!Array.isArray(config.components)||!config.components.length)throw Error("No CI components");
   const jobs=[], names=new Set();
@@ -152,7 +163,8 @@ export function ci(config) {
     steps.push("      - name: Shared verification","        run: node .claude/engineering-squad-astro-harness/verify.mjs --setup --component "+c.name);
     jobs.push(steps.join("\n"));
   }
-  return ["name: CI","on:","  push:","  pull_request:","permissions:","  contents: read","concurrency:","  group: ci-${{ github.ref }}","  cancel-in-progress: true","jobs:",...jobs,""].join("\n");
+  const branch=q(baseBranch(config));
+  return ["name: CI","on:","  pull_request:","    branches: ["+branch+"]","  push:","    branches: ["+branch+"]","  workflow_dispatch:","permissions:","  contents: read","concurrency:","  group: ci-${{ github.ref }}","  cancel-in-progress: true","jobs:",...jobs,""].join("\n");
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try {
@@ -162,16 +174,17 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     if(mode)config.execution={...config.execution,mode};
     execution(config);
     checkConfig(config,root);
-    const workflow=ci(config);
-    const targets=[join(root,".claude/engineering-squad-astro.json"),join(root,".github/workflows/ci.yml"),join(root,".claude/engineering-squad-astro-harness/verify.mjs")];
-    if(!write){console.log(JSON.stringify(config,null,2));console.log(workflow);console.log("Existing targets (review and merge manually):",targets.filter(existsSync).map(x=>portable(relative(root,x))).join(", ")||"none");}
+    const workflow=ci(config), review=claudeReview(config);
+    const targets=[join(root,".claude/engineering-squad-astro.json"),join(root,".github/workflows/ci.yml"),join(root,".claude/engineering-squad-astro-harness/verify.mjs"),join(root,".github/workflows/claude-review.yml")];
+    if(!write){console.log(JSON.stringify(config,null,2));console.log(workflow);console.log(review);console.log("Existing targets (review and merge manually):",targets.filter(existsSync).map(x=>portable(relative(root,x))).join(", ")||"none");}
     else{
       if(targets.some(existsSync))throw Error("Existing file: review and merge manually; no overwrite");
       for(const path of targets)mkdirSync(dirname(path),{recursive:true});
       writeFileSync(targets[0],JSON.stringify(config,null,2)+"\n",{flag:"wx"});
       writeFileSync(targets[1],workflow,{flag:"wx"});
       copyFileSync(join(dirname(fileURLToPath(import.meta.url)),"verify.mjs"),targets[2]);
-      console.log("Created config, CI and shared harness. Complete profile, permissions and repository-file checkpoints through adopt.");
+      writeFileSync(targets[3],review,{flag:"wx"});
+      console.log("Created config, CI, Claude Review and shared harness. Complete profile, permissions and remaining repository-file checkpoints through adopt.");
     }
   } catch(error){console.error(error.message);process.exitCode=1;}
 }

@@ -42,7 +42,7 @@ This is an example, not a mandated runtime version. Adopt inspects the project; 
 |---|---|
 | version | Configuration schema revision, currently 1 |
 | language | Optional project language override |
-| baseBranch | Human PR target |
+| baseBranch | Literal PR target and push CI branch (default main); approve the actual default branch |
 | components[].name | Unique CI-safe identifier; job ci-name |
 | components[].path | Existing project-relative component directory; verifier resolves symlinks and rejects paths outside project |
 | components[].stack / agent | Astro and configured Astro specialist |
@@ -63,7 +63,9 @@ This is an example, not a mandated runtime version. Adopt inspects the project; 
 | metrics | Local metrics recording, false to disable |
 
 ## Adoption and CI
-Run the plugin harness adopt.mjs with no flags for a proposed config and workflow. It detects independent Astro manifests and common shared workspaces declared in package.json (npm/Yarn/Bun) or a simple pnpm-workspace.yaml packages block. Each matched Astro package uses the owning workspace lockfile and setupPath, with checks run in its own directory. Common *, **, ? and exclusion patterns are supported; complex glob/YAML syntax, missing or conflicting lockfiles and ambiguous layouts require a reviewed explicit plan via --config <path>. The CLI --write creates only missing config, CI and copied verifier; it refuses existing targets. The adopt skill handles profile, permissions and repository-file merge checkpoints separately. Keep existing CI if it already represents the approved checks; show drift.
+Run the plugin harness adopt.mjs with no flags for a proposed config and workflow. It detects independent Astro manifests and common shared workspaces declared in package.json (npm/Yarn/Bun) or a simple pnpm-workspace.yaml packages block. Each matched Astro package uses the owning workspace lockfile and setupPath, with checks run in its own directory. Common *, **, ? and exclusion patterns are supported; complex glob/YAML syntax, missing or conflicting lockfiles and ambiguous layouts require a reviewed explicit plan via --config <path>. The CLI --write creates the config, CI, copied verifier and advisory Claude Review workflow; it refuses existing targets. The adopt skill handles profile, permissions and repository-file merge checkpoints separately. Keep existing CI if it already represents the approved checks; show drift.
+
+CI runs for PRs targeting baseBranch, pushes to baseBranch, and manual dispatch, not feature-branch pushes. Claude Review runs on eligible PRs targeting baseBranch and stays non-required; without authentication the check may fail. Draft, fork and Dependabot PRs are skipped. Existing adoptions should merge the corrected workflows without overwriting unrelated settings. Docker smoke checks are separate and only appropriate for an existing, reviewed container setup.
 
 Every generated ci-name job invokes the copied verifier with --setup --component name. For local verification use the same copied file without --setup unless installation is approved. --component can be repeated; no scope means all components. A failed setup skips subsequent checks in that component; a failed check does not stop the remaining checks. Exit code is nonzero for failed/skipped checks. Identical local setup commands at the same resolved path are reused in one invocation; CI jobs run independently.
 

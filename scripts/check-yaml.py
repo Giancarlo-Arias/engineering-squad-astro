@@ -14,5 +14,12 @@ source = "import {ci} from " + json.dumps(script) + "; console.log(ci({component
 output = subprocess.check_output(["node", "--input-type=module", "-e", source], text=True)
 workflow = yaml.safe_load(output)
 assert "ci-web" in workflow["jobs"]
+assert workflow[True]["pull_request"]["branches"] == ["main"]
+assert workflow[True]["push"]["branches"] == ["main"]
+assert "workflow_dispatch" in workflow[True]
+review_source = "import {claudeReview} from " + json.dumps(script) + "; console.log(claudeReview({baseBranch:'master',language:'Español'}));"
+review = yaml.safe_load(subprocess.check_output(["node", "--input-type=module", "-e", review_source], text=True))
+assert review[True]["pull_request"]["branches"] == ["master"]
+assert "claude-review" in review["jobs"]
 assert "verify.mjs --setup --component web" in output
 print("Workflow YAML and generated CI passed")

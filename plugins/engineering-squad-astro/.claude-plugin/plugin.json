@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "engineering-squad-astro",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Independent Astro-first creative web engineering team.",
   "author": {
     "name": "Giancarlo Arias"
