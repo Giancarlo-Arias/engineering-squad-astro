@@ -49,7 +49,7 @@ Built on the architecture of [Engineering Squad](https://github.com/Giancarlo-Ar
 
 | Component | Contents |
 |---|---|
-| Plugin | `engineering-squad-astro`, version 0.1.1 |
+| Plugin | `engineering-squad-astro`, version 0.1.3 |
 | Agents | 20 specialized agent definitions |
 | Skills | 72 skill definitions, including commands, standards, and selected upstream integrations |
 | Hooks | 7 scripts with hook-specific responsibilities, plus shared utilities |
@@ -159,6 +159,8 @@ Requirements: Claude Code, Node.js compatible with your Astro version (24 propos
 /plugin install engineering-squad-astro@engineering-squad-astro
 ```
 
+Start the orchestrator with `claude --agent engineering-squad-astro:orchestrator` from the project directory. During adoption, approve the namespaced `"agent": "engineering-squad-astro:orchestrator"` in `.claude/settings.json` (shared) or `.claude/settings.local.json` (personal) to start future sessions with plain `claude`. Existing projects should merge this key without replacing other settings. The plugin no longer selects a default agent.
+
 Choose the response language when configuring the plugin. Then open your Astro project in Claude Code:
 
 ```text
@@ -211,7 +213,7 @@ The latter checks fixture/reference validity without a live model. The automated
 
 ```bash
 export ENGINEERING_SQUAD_ASTRO_UNATTENDED=1
-claude -p "/engineering-squad-astro:ticket #42"
+claude --agent engineering-squad-astro:orchestrator -p "/engineering-squad-astro:ticket #42"
 ```
 
 Unlike the general Engineering Squad Core, the Astro edition **does not allow automatic push in unattended mode**. Approval requests become denials, and the agent reports decisions, checks, changed files and any local commit. A human handles remote publication. Use a disposable or appropriately sandboxed environment for unattended execution.

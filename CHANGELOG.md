@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+- Remove deprecated plugin-level default agent; use namespaced project/local settings or the CLI flag.
+- Preserve existing agent preferences and add regression validation.
+
 ## 0.1.2
 - Scope generated CI to pull requests targeting the approved base branch and pushes to that branch; retain manual dispatch and per-component jobs.
 - Generate the advisory Claude Review workflow during adoption, with project language and branch filters; missing credentials remain visible rather than silently disabling review.

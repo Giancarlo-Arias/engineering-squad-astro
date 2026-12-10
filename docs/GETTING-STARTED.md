@@ -6,6 +6,8 @@ Install Claude Code, Git and a Node runtime compatible with the Astro project (r
 /plugin marketplace add Giancarlo-Arias/engineering-squad-astro
 /plugin install engineering-squad-astro@engineering-squad-astro
 ```
+
+Start the orchestrator with `claude --agent engineering-squad-astro:orchestrator` from the project directory. During adoption, approve the namespaced `"agent": "engineering-squad-astro:orchestrator"` in `.claude/settings.json` (shared) or `.claude/settings.local.json` (personal) to start future sessions with plain `claude`. Existing projects should merge this key without replacing other settings. The plugin no longer selects a default agent.
 Choose English, Español or Português. Restart the session to see the session-context hook. The marketplace is independent; no Core or backend/mobile packs required. For updates use Claude Code's marketplace update controls and restart the session.
 
 ## 2. Adoption

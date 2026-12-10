@@ -18,6 +18,10 @@ for(const path of [p,join(root,"scripts/astro.test.mjs"),join(root,"scripts/exec
 }
 // First-party contract and workflow validation (vendor metadata is validated by Claude).
 const plugin=join(root,"plugins/engineering-squad-astro");
+const defaultSettings=JSON.parse(readFileSync(join(plugin,"settings.json"),"utf8"));
+if(Object.hasOwn(defaultSettings,"agent"))errors.push("Deprecated plugin-level agent default");
+const adoptionSettings=JSON.parse(readFileSync(join(plugin,"skills/adopt/templates/settings.project.json"),"utf8"));
+if(adoptionSettings.agent!=="engineering-squad-astro:orchestrator")errors.push("Missing namespaced project orchestrator default");
 const firstParty=["standard-core","standard-architecture","standard-api","standard-data","standard-testing","standard-security","standard-github","adopt","feature","verify","doctor","review-pr","analyze-system","migration","stack-astro","react-islands","creative-motion","execution-mode","codex-delegate"];
 const requiredAgents=["orchestrator","developer","reviewer","code-reviewer","security","qa","docs-writer","legacy-analyst","astro-engineer","react-engineer","motion-engineer","motion-reviewer","design-engineer","design-reviewer","creative-developer","seo-specialist","accessibility-auditor","performance-auditor","documentation-researcher","skill-curator"];
 for(const [folder,names,suffix] of [["skills",firstParty,"/SKILL.md"],["agents",requiredAgents,".md"]]){

@@ -49,7 +49,7 @@ Está construido sobre la arquitectura de [Engineering Squad](https://github.com
 
 | Componente | Contenido |
 |---|---|
-| Plugin | `engineering-squad-astro`, versión 0.1.1 |
+| Plugin | `engineering-squad-astro`, versión 0.1.3 |
 | Agentes | 20 definiciones especializadas |
 | Skills | 72 definiciones, incluidos comandos, estándares e integraciones externas |
 | Hooks | 7 scripts con responsabilidades específicas y utilidades compartidas |
@@ -159,6 +159,8 @@ Requisitos: Claude Code, Node.js compatible con tu versión de Astro (24 como pr
 /plugin install engineering-squad-astro@engineering-squad-astro
 ```
 
+Iniciá el orquestador con `claude --agent engineering-squad-astro:orchestrator` desde el proyecto. Durante la adopción, aprobá `"agent": "engineering-squad-astro:orchestrator"` en `.claude/settings.json` (compartido) o `.claude/settings.local.json` (personal) para iniciar futuras sesiones con `claude`. En proyectos existentes, incorporá solo esa clave sin reemplazar otros ajustes. El plugin ya no selecciona un agente por defecto.
+
 Selecciona el idioma al configurar el plugin. Luego, dentro de tu proyecto Astro:
 
 ```text
@@ -211,7 +213,7 @@ El segundo comando verifica fixtures y soluciones de referencia sin consultar el
 
 ```bash
 export ENGINEERING_SQUAD_ASTRO_UNATTENDED=1
-claude -p "/engineering-squad-astro:ticket #42"
+claude --agent engineering-squad-astro:orchestrator -p "/engineering-squad-astro:ticket #42"
 ```
 
 A diferencia del Core general, la edición Astro **no permite push automático en modo desatendido**. Las acciones que requieren aprobación quedan bloqueadas, el agente registra decisiones, checks, archivos y cualquier commit local. La publicación remota corresponde al humano. Usa un entorno aislado adecuado para las ejecuciones desatendidas.
